@@ -5,85 +5,247 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KHAPOR-BAZER</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f5f5}
-header{background:#111;color:white;padding:22px;text-align:center}
-header h1{margin:0;color:#ffd700}
-nav{background:#222;padding:14px;text-align:center}
-nav a{color:white;text-decoration:none;margin:12px}
-.hero{background:#176b45;color:white;text-align:center;padding:65px 15px}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f5f6f5;
+ color:#222;
+}
+header{
+ background:#123d2b;
+ color:white;
+ text-align:center;
+ padding:24px 10px;
+}
+header h1{color:#ffd700;margin:0}
+nav{
+ background:#092b1d;
+ padding:14px;
+ text-align:center;
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ margin:12px;
+}
+.hero{
+ background:linear-gradient(120deg,#145c3c,#26875a);
+ color:white;
+ text-align:center;
+ padding:55px 15px;
+}
 .hero h2{font-size:32px}
-.hero button{background:#ffd700;border:0;padding:13px 25px;border-radius:5px;font-size:16px}
-.products{padding:25px;text-align:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px}
-.product{background:white;padding:20px;border-radius:10px}
-.product .emoji{font-size:65px}
-.product button{background:#176b45;color:white;border:0;padding:10px 20px;border-radius:5px}
-footer{background:#111;color:white;text-align:center;padding:20px}
+.hero button{
+ background:#ffd700;
+ border:0;
+ padding:13px 25px;
+ border-radius:7px;
+ cursor:pointer;
+}
+.container{padding:25px;max-width:1100px;margin:auto}
+.products{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:20px;
+}
+.product{
+ background:white;
+ padding:18px;
+ border-radius:12px;
+ text-align:center;
+ box-shadow:0 2px 9px #ddd;
+}
+.product .pic{font-size:85px}
+.product h3{margin:10px}
+.price{color:#13834c;font-weight:bold}
+button{
+ cursor:pointer;
+}
+.buy{
+ background:#176b45;
+ color:white;
+ border:0;
+ padding:12px 18px;
+ border-radius:7px;
+}
+.buy:hover{background:#0c482c}
+.cart{
+ background:white;
+ padding:20px;
+ border-radius:12px;
+ margin-top:25px;
+}
+input,textarea,select{
+ width:100%;
+ padding:12px;
+ margin:8px 0;
+ border:1px solid #ccc;
+ border-radius:6px;
+ font-size:15px;
+}
+footer{
+ background:#123d2b;
+ color:white;
+ text-align:center;
+ padding:25px;
+ margin-top:30px;
+}
 </style>
 </head>
+
 <body>
+
 <header>
 <h1>KHAPOR-BAZER</h1>
 <p>আপনার পছন্দের পোশাকের বিশ্বস্ত ঠিকানা</p>
 </header>
+
 <nav>
 <a href="#">হোম</a>
 <a href="#products">পণ্য</a>
+<a href="#cart">কার্ট</a>
 <a href="#contact">যোগাযোগ</a>
 </nav>
+
 <section class="hero">
 <h2>স্বাগতম KHAPOR-BAZER-এ</h2>
 <p>সেরা পোশাক, সেরা দামে!</p>
-<button onclick="document.getElementById('products').scrollIntoView()">কেনাকাটা করুন</button>
+<button onclick="document.getElementById('products').scrollIntoView()">
+কেনাকাটা করুন
+</button>
 </section>
-<section class="products" id="products">
-<h2>আমাদের পণ্য</h2>
-<div class="grid">
+
+<main class="container">
+<h2 id="products">আমাদের পণ্য</h2>
+
+<div class="products">
+
 <div class="product">
-<div class="emoji">👕</div>
+<div class="pic">👕</div>
 <h3>টি-শার্ট</h3>
-<p>মূল্য: ৫০০ টাকা</p>
-<button onclick="order('টি-শার্ট')">অর্ডার করুন</button>
+<p class="price">৫০০ টাকা</p>
+<button class="buy" onclick="addCart('টি-শার্ট',500)">
+কার্টে যোগ করুন
+</button>
 </div>
+
 <div class="product">
-<div class="emoji">👔</div>
+<div class="pic">👔</div>
 <h3>শার্ট</h3>
-<p>মূল্য: ৮০০ টাকা</p>
-<button onclick="order('শার্ট')">অর্ডার করুন</button>
+<p class="price">৮০০ টাকা</p>
+<button class="buy" onclick="addCart('শার্ট',800)">
+কার্টে যোগ করুন
+</button>
 </div>
+
 <div class="product">
-<div class="emoji">👖</div>
+<div class="pic">👖</div>
 <h3>জিন্স প্যান্ট</h3>
-<p>মূল্য: ১২০০ টাকা</p>
-<button onclick="order('জিন্স প্যান্ট')">অর্ডার করুন</button>
+<p class="price">১২০০ টাকা</p>
+<button class="buy" onclick="addCart('জিন্স প্যান্ট',1200)">
+কার্টে যোগ করুন
+</button>
 </div>
+
 </div>
+
+<section class="cart" id="cart">
+<h2>🛒 আপনার শপিং কার্ট</h2>
+<div id="cartItems">এখনো কোনো পণ্য যোগ করেননি।</div>
+<h3>মোট: <span id="total">০</span> টাকা</h3>
+
+<h2>অর্ডারের তথ্য</h2>
+
+<input id="customer" placeholder="আপনার নাম লিখুন">
+<input id="phone" type="tel" placeholder="আপনার মোবাইল নম্বর">
+<textarea id="address" placeholder="আপনার সম্পূর্ণ ঠিকানা"></textarea>
+
+<label>কোন WhatsApp নম্বরে অর্ডার পাঠাবেন?</label>
+<select id="whatsapp">
+<option value="8801740154078">01740154078</option>
+<option value="8801773128292">01773128292</option>
+</select>
+
+<button class="buy" onclick="placeOrder()">
+WhatsApp-এ অর্ডার করুন
+</button>
 </section>
+</main>
+
 <footer id="contact">
 <h3>KHAPOR-BAZER</h3>
-<p>যোগাযোগ: 01740154078</p>
+<p>আপনার কেনাকাটার বিশ্বস্ত ঠিকানা</p>
+<p>WhatsApp: 01740154078</p>
+<p>WhatsApp: 01773128292</p>
 <p>© 2026 KHAPOR-BAZER</p>
+</footer>
 
+<script>
+let cart=[];
 
-function order(product){
-  let number = prompt(
-    "কোন WhatsApp নম্বরে অর্ডার পাঠাবেন?\n1. 01740154078\n2. 01773128292"
-  );
-
-  if(number === "1"){
-    number = "8801740154078";
-  } else if(number === "2"){
-    number = "8801773128292";
-  } else {
-    alert("১ অথবা ২ নির্বাচন করুন");
-    return;
-  }
-
-  let message = "আমি " + product + " অর্ডার করতে চাই।";
-  let link = "https://wa.me/" + number + "?text=" + encodeURIComponent(message);
-
-  window.location.href = link;
+function addCart(name,price){
+ cart.push({name:name,price:price});
+ showCart();
+ alert(name+" কার্টে যোগ হয়েছে!");
 }
 
+function showCart(){
+ let html="";
+ let total=0;
+
+ cart.forEach(function(item,index){
+  total+=item.price;
+  html+=item.name+" - "+item.price+" টাকা ";
+  html+='<button onclick="removeItem('+index+')">❌</button><br><br>';
+ });
+
+ document.getElementById("cartItems").innerHTML=html || "কার্ট খালি।";
+ document.getElementById("total").innerText=total;
+}
+
+function removeItem(index){
+ cart.splice(index,1);
+ showCart();
+}
+
+function placeOrder(){
+ let name=document.getElementById("customer").value.trim();
+ let phone=document.getElementById("phone").value.trim();
+ let address=document.getElementById("address").value.trim();
+ let number=document.getElementById("whatsapp").value;
+
+ if(cart.length===0){
+  alert("আগে কার্টে পণ্য যোগ করুন।");
+  return;
+ }
+
+ if(!name || !phone || !address){
+  alert("নাম, মোবাইল ও ঠিকানা পূরণ করুন।");
+  return;
+ }
+
+ let message="KHAPOR-BAZER অর্ডার\n";
+ message+="নাম: "+name+"\n";
+ message+="মোবাইল: "+phone+"\n";
+ message+="ঠিকানা: "+address+"\n";
+ message+="পণ্যের তালিকা:\n";
+
+ let total=0;
+ cart.forEach(function(item){
+  message+=item.name+" - "+item.price+" টাকা\n";
+  total+=item.price;
+ });
+
+ message+="মোট মূল্য: "+total+" টাকা";
+
+ let link="https://wa.me/"+number+"?text="+encodeURIComponent(message);
+
+ window.open(link,"_blank");
+}
+</script>
+
+</body>
+</html>
