@@ -68,3 +68,23 @@ footer{background:#111;color:white;text-align:center;padding:20px}
 </footer>
 <script>
 function order(product){
+
+function order(product){
+  let number = prompt(
+    "কোন WhatsApp নম্বরে অর্ডার পাঠাবেন?\n1. 01740154078\n2. 01773128292"
+  );
+
+  if(number === "1"){
+    number = "8801740154078";
+  } else if(number === "2"){
+    number = "8801773128292";
+  } else {
+    alert("১ অথবা ২ নির্বাচন করুন");
+    return;
+  }
+
+  let message = "আমি " + product + " অর্ডার করতে চাই।";
+  let link = "https://wa.me/" + number + "?text=" + encodeURIComponent(message);
+
+  window.location.href = link;
+}
