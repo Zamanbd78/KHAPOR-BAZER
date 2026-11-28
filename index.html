@@ -63,31 +63,8 @@ footer{background:#111;color:white;text-align:center;padding:20px}
 </section>
 <footer id="contact">
 <h3>KHAPOR-BAZER</h3>
-<p>যোগাযোগ: 01XXXXXXXXX</p>
+<p>যোগাযোগ: 01740154078</p>
 <p>© 2026 KHAPOR-BAZER</p>
 </footer>
 <script>
 function order(product){
-alert(product+' অর্ডার করতে আমাদের সাথে যোগাযোগ করুন।');
-}
-
-function order(product){
-  let choice = prompt("অর্ডার পাঠাতে নম্বর নির্বাচন করুন:\n1. WhatsApp 01740154078\n2. WhatsApp 01773128292");
-
-  let number = "";
-
-  if(choice === "1"){
-    number = "8801740154078";
-  }else if(choice === "2"){
-    number = "8801773128292";
-  }else{
-    alert("সঠিক নম্বর নির্বাচন করুন");
-    return;
-  }
-
-  let message = "আমি " + product + " অর্ডার করতে চাই।";
-  let url = "https://wa.me/" + number + "?text=" + encodeURIComponent(message);
-
-  window.open(url, "_blank");
-}
-
