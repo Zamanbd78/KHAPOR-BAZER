@@ -9,7 +9,7 @@
 *{box-sizing:border-box}
 body{
  margin:0;
- font-family:Arial,sans-serif;
+ font-family:Arial,"Noto Sans Bengali",sans-serif;
  background:#f5f6f5;
  color:#222;
 }
@@ -34,7 +34,7 @@ nav a{
  background:linear-gradient(120deg,#145c3c,#26875a);
  color:white;
  text-align:center;
- padding:55px 15px;
+ padding:50px 15px;
 }
 .hero h2{font-size:32px}
 .hero button{
@@ -43,12 +43,14 @@ nav a{
  padding:13px 25px;
  border-radius:7px;
  cursor:pointer;
+ font-weight:bold;
 }
-.container{padding:25px;max-width:1100px;margin:auto}
+.container{padding:25px;max-width:1200px;margin:auto}
+h2.section-title{text-align:center;color:#123d2b;margin-bottom:22px}
 .products{
  display:grid;
- grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:20px;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:18px;
 }
 .product{
  background:white;
@@ -56,57 +58,145 @@ nav a{
  border-radius:12px;
  text-align:center;
  box-shadow:0 2px 9px #ddd;
+ cursor:pointer;
+ transition:transform 0.2s, box-shadow 0.2s;
+ border:2px solid transparent;
 }
-.product .pic{font-size:85px}
-.product h3{margin:10px}
-.price{color:#13834c;font-weight:bold}
-button{
+.product:hover{
+ transform:translateY(-4px);
+ box-shadow:0 6px 16px rgba(0,0,0,0.12);
+ border-color:#176b45;
+}
+.product .pic{font-size:70px;line-height:1.1}
+.product h3{margin:10px 0 4px;font-size:18px}
+.price{color:#13834c;font-weight:bold;font-size:17px;margin:6px 0 10px}
+.product select{
+ width:100%;
+ padding:9px;
+ border:1px solid #bbb;
+ border-radius:7px;
+ font-size:14px;
+ background:#fff;
  cursor:pointer;
 }
-.buy{
- background:#176b45;
- color:white;
- border:0;
- padding:12px 18px;
- border-radius:7px;
- width:100%;
- margin-top:6px;
+.tap-hint{
+ display:inline-block;
+ margin-top:10px;
+ background:#eef8f2;
+ color:#123d2b;
+ padding:6px 12px;
+ border-radius:20px;
+ font-size:12px;
+ font-weight:bold;
 }
-.buy:hover{background:#0c482c}
-.cart{
+
+/* অর্ডার মডাল / ফরম্যাট বক্স */
+.modal-overlay{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:rgba(0,0,0,0.6);
+ z-index:1000;
+ justify-content:center;
+ align-items:center;
+ padding:15px;
+ overflow-y:auto;
+}
+.modal-box{
  background:white;
- padding:20px;
- border-radius:12px;
- margin-top:25px;
+ width:100%;
+ max-width:480px;
+ border-radius:14px;
+ padding:22px;
+ box-shadow:0 10px 30px rgba(0,0,0,0.3);
+ position:relative;
+ max-height:92vh;
+ overflow-y:auto;
 }
-.summary-line{
- margin:6px 0;
- font-size:16px;
+.close-btn{
+ position:absolute;
+ top:12px;
+ right:14px;
+ background:#eee;
+ border:0;
+ width:34px;
+ height:34px;
+ border-radius:50%;
+ font-size:18px;
+ cursor:pointer;
+ font-weight:bold;
 }
-.cod-box{
+.close-btn:hover{background:#ddd}
+.order-badge{
+ background:#fff8d6;
+ border:1px solid #f0d55a;
+ color:#6b5200;
+ padding:8px 12px;
+ border-radius:8px;
+ font-weight:bold;
+ margin-bottom:12px;
+ font-size:14px;
+}
+.selected-product-box{
+ background:#f4f9f6;
+ border-left:4px solid #176b45;
+ padding:10px 12px;
+ border-radius:6px;
+ margin-bottom:12px;
+ line-height:1.6;
+}
+.payment-info{
  background:#eef8f2;
  border:1px solid #9fd2b4;
  color:#0f4c2e;
- padding:10px 12px;
- border-radius:7px;
- margin:8px 0 12px;
+ padding:12px;
+ border-radius:8px;
+ margin:10px 0;
  font-size:14px;
+ line-height:1.5;
+}
+.payment-info .no-nagad{
+ display:block;
+ margin-top:6px;
+ color:#b01e1e;
  font-weight:bold;
 }
-input,textarea,select{
+.summary-box{
+ background:#fafafa;
+ border:1px solid #e2e2e2;
+ padding:10px 12px;
+ border-radius:8px;
+ margin:12px 0;
+ font-size:15px;
+}
+.modal-box input,
+.modal-box textarea,
+.modal-box select{
  width:100%;
- padding:12px;
- margin:8px 0;
+ padding:11px;
+ margin:6px 0 10px;
  border:1px solid #ccc;
  border-radius:6px;
  font-size:15px;
 }
+.submit-order{
+ background:#176b45;
+ color:white;
+ border:0;
+ padding:13px 18px;
+ border-radius:8px;
+ width:100%;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.submit-order:hover{background:#0c482c}
 footer{
  background:#123d2b;
  color:white;
  text-align:center;
  padding:25px;
- margin-top:30px;
+ margin-top:35px;
 }
 </style>
 </head>
@@ -120,207 +210,249 @@ footer{
 
 <nav>
 <a href="#">হোম</a>
-<a href="#products">পণ্য</a>
-<a href="#cart">কার্ট</a>
+<a href="#products">পণ্য (<span id="productCount">35</span>)</a>
 <a href="#contact">যোগাযোগ</a>
 </nav>
 
 <section class="hero">
 <h2>স্বাগতম কাপড়-বাজার-এ</h2>
-<p>সেরা পোশাক, সেরা দামে! সারাদেশে ক্যাশ অন ডেলিভারি সুবিধা</p>
-<button onclick="document.getElementById('products').scrollIntoView()">
-কেনাকাটা করুন
+<p>আগে সাইজ বেছে নিন, তারপর পণ্যে ক্লিক করে অর্ডার করুন</p>
+<button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+পণ্য দেখুন
 </button>
 </section>
 
 <main class="container">
-<h2 id="products">আমাদের পণ্য</h2>
-
-<div class="products">
-
-<div class="product">
-<div class="pic">👕</div>
-<h3>টি-শার্ট</h3>
-<p class="price">৫০০ টাকা</p>
-<select id="size-tee">
-  <option value="">সাইজ নির্বাচন করুন</option>
-  <option value="M">M</option>
-  <option value="L">L</option>
-  <option value="XL">XL</option>
-  <option value="XXL">XXL</option>
-</select>
-<button class="buy" onclick="addCart('টি-শার্ট',500,'size-tee')">
-কার্টে যোগ করুন
-</button>
-</div>
-
-<div class="product">
-<div class="pic">👔</div>
-<h3>শার্ট</h3>
-<p class="price">৮০০ টাকা</p>
-<select id="size-shirt">
-  <option value="">সাইজ নির্বাচন করুন</option>
-  <option value="M">M</option>
-  <option value="L">L</option>
-  <option value="XL">XL</option>
-  <option value="XXL">XXL</option>
-</select>
-<button class="buy" onclick="addCart('শার্ট',800,'size-shirt')">
-কার্টে যোগ করুন
-</button>
-</div>
-
-<div class="product">
-<div class="pic">👖</div>
-<h3>জিন্স প্যান্ট</h3>
-<p class="price">১২০০ টাকা</p>
-<select id="size-jeans">
-  <option value="">সাইজ নির্বাচন করুন</option>
-  <option value="৩০">৩০</option>
-  <option value="৩২">৩২</option>
-  <option value="৩৪">৩৪</option>
-  <option value="৩৬">৩৬</option>
-</select>
-<button class="buy" onclick="addCart('জিন্স প্যান্ট',1200,'size-jeans')">
-কার্টে যোগ করুন
-</button>
-</div>
-
-</div>
-
-<section class="cart" id="cart">
-<h2>🛒 আপনার শপিং কার্ট</h2>
-<div id="cartItems">এখনো কোনো পণ্য যোগ করেননি।</div>
-
-<p class="summary-line">পণ্যের মূল্য: <span id="subtotal">0</span> টাকা</p>
-<p class="summary-line">ডেলিভারি চার্জ: <span id="deliveryFee">60</span> টাকা</p>
-<h3>সর্বমোট: <span id="total">60</span> টাকা</h3>
-
-<div class="cod-box">
-💵 পেমেন্ট পদ্ধতি: Cash on Delivery (পণ্য হাতে পাওয়ার পর টাকা পরিশোধ করবেন)
-</div>
-
-<h2>অর্ডারের তথ্য</h2>
-
-<input id="customer" placeholder="আপনার নাম লিখুন">
-<input id="phone" type="tel" placeholder="আপনার মোবাইল নম্বর">
-<textarea id="address" placeholder="আপনার সম্পূর্ণ ঠিকানা"></textarea>
-
-<label>ডেলিভারি এলাকা নির্বাচন করুন</label>
-<select id="area" onchange="updateTotals()">
-  <option value="60" data-label="ঢাকার ভেতরে (৬০ টাকা)">ঢাকার ভেতরে — ৬০ টাকা</option>
-  <option value="120" data-label="ঢাকার বাইরে (১২০ টাকা)">ঢাকার বাইরে — ১২০ টাকা</option>
-</select>
-
-<label>কোন WhatsApp নম্বরে অর্ডার পাঠাবেন?</label>
-<select id="whatsapp">
-<option value="8801740154078">01740154078</option>
-<option value="8801773128292">01773128292</option>
-</select>
-
-<button class="buy" onclick="placeOrder()">
-Cash on Delivery-তে অর্ডার করুন
-</button>
-</section>
+<h2 class="section-title" id="products">আমাদের পণ্য</h2>
+<div class="products" id="productsGrid"></div>
 </main>
+
+<!-- পণ্যে ক্লিক করলে এই অর্ডার ফরম্যাট আসবে -->
+<div class="modal-overlay" id="orderModal" onclick="outsideClose(event)">
+  <div class="modal-box">
+    <button class="close-btn" onclick="closeOrderModal()" aria-label="বন্ধ করুন">✕</button>
+
+    <h2 style="margin-top:0;color:#123d2b;">অর্ডার ফরম্যাট</h2>
+
+    <div class="order-badge">
+      অর্ডার নম্বর: <span id="orderNumber">KB-0000</span>
+    </div>
+
+    <div class="selected-product-box">
+      <div><strong>নির্বাচিত পণ্য:</strong> <span id="selectedProductName"></span></div>
+      <div><strong>নির্বাচিত সাইজ:</strong> <span id="selectedProductSize"></span></div>
+      <div><strong>পণ্যের মূল্য:</strong> <span id="selectedProductPrice"></span> টাকা</div>
+    </div>
+
+    <label for="customerName">আপনার নাম</label>
+    <input id="customerName" placeholder="আপনার নাম লিখুন">
+
+    <label for="customerAddress">আপনার সম্পূর্ণ ঠিকানা</label>
+    <textarea id="customerAddress" rows="2" placeholder="আপনার সম্পূর্ণ ঠিকানা লিখুন"></textarea>
+
+    <label for="customerPhone">মোবাইল নম্বর</label>
+    <input id="customerPhone" type="tel" placeholder="আপনার মোবাইল নম্বর লিখুন">
+
+    <label for="deliveryZone">ডেলিভারি এলাকা ও চার্জ</label>
+    <select id="deliveryZone" onchange="calculateTotal()">
+      <option value="60" data-area="ঢাকার ভেতরে">ঢাকার ভেতরে — ৬০ টাকা</option>
+      <option value="120" data-area="ঢাকার বাইরে">ঢাকার বাইরে — ১২০ টাকা</option>
+    </select>
+
+    <div class="payment-info">
+      <div><strong>পেমেন্ট সিস্টেম:</strong> ক্যাশ অন ডেলিভারি (পণ্য হাতে পাওয়ার পর টাকা দেবেন)</div>
+      <span class="no-nagad">⚠️ পেমেন্ট নগদে করবেন না।</span>
+    </div>
+
+    <div class="summary-box">
+      <div>পণ্যের দাম: <strong><span id="sumProduct">0</span> টাকা</strong></div>
+      <div>ডেলিভারি চার্জ: <strong><span id="sumDelivery">60</span> টাকা</strong></div>
+      <div style="font-size:17px;color:#123d2b;margin-top:4px;">
+        সর্বমোট পরিশোধযোগ্য: <strong><span id="sumTotal">0</span> টাকা</strong>
+      </div>
+    </div>
+
+    <label for="whatsappNum">কোন WhatsApp নম্বরে অর্ডার পাঠাবেন?</label>
+    <select id="whatsappNum">
+      <option value="8801740154078">01740154078</option>
+      <option value="8801773128292">01773128292</option>
+    </select>
+
+    <button class="submit-order" onclick="submitWhatsAppOrder()">
+      WhatsApp-এ অর্ডার পাঠান
+    </button>
+  </div>
+</div>
 
 <footer id="contact">
 <h3>কাপড়-বাজার</h3>
-<p>ক্যাশ অন ডেলিভারি সুবিধা | আপনার কেনাকাটার বিশ্বস্ত ঠিকানা</p>
+<p>ক্যাশ অন ডেলিভারি সুবিধা | পেমেন্ট নগদে করবেন না</p>
 <p>WhatsApp: 01740154078</p>
 <p>WhatsApp: 01773128292</p>
 <p>© ২০২৬ কাপড়-বাজার</p>
 </footer>
 
 <script>
-let cart=[];
+// এখানে ৩৫টি পণ্যের স্লট দেওয়া আছে। আপনি যা যা অ্যাড বা পরিবর্তন করবেন, তাই পেজে দেখাবে।
+const productsData = [
+  { id: 1, name: "পণ্য ১", price: 500, icon: "👕", sizes: ["M", "L", "XL", "XXL"] },
+  { id: 2, name: "পণ্য ২", price: 800, icon: "👔", sizes: ["M", "L", "XL", "XXL"] },
+  { id: 3, name: "পণ্য ৩", price: 1200, icon: "👖", sizes: ["৩০", "৩২", "৩৪", "৩৬"] },
+  { id: 4, name: "পণ্য ৪", price: 650, icon: "🧥", sizes: ["M", "L", "XL", "XXL"] },
+  { id: 5, name: "পণ্য ৫", price: 950, icon: "👘", sizes: ["M", "L", "XL", "XXL"] },
+  { id: 6, name: "পণ্য ৬", price: 700, icon: "👗", sizes: ["M", "L", "XL"] },
+  { id: 7, name: "পণ্য ৭", price: 550, icon: "👚", sizes: ["M", "L", "XL"] },
+  { id: 8, name: "পণ্য ৮", price: 850, icon: "🩳", sizes: ["M", "L", "XL", "XXL"] },
+  { id: 9, name: "পণ্য ৯", price: 1100, icon: "🧥", sizes: ["M", "L", "XL", "XXL"] },
+  { id: 10, name: "পণ্য ১০", price: 600, icon: "👕", sizes: ["M", "L", "XL", "XXL"] },
+  { id: 11, name: "পণ্য ১১", price: 750, icon: "👔", sizes: ["M", "L", "XL", "XXL"] },
+  { id: 12, name: "পণ্য ১২", price: 1250, icon: "👖", sizes: ["৩০", "৩২", "৩৪", "৩৬"] },
+  { id: 13, name: "পণ্য ১৩", price: 900, icon: "👘", sizes: ["M", "L", "XL", "XXL"] },
+  { id: 14, name: "পণ্য ১৪", price: 1350, icon: "👗", sizes: ["M", "L", "XL"] },
+  { id: 15, name: "পণ্য ১৫", price: 520, icon: "👚", sizes: ["M", "L", "XL"] },
+  { id: 16, name: "পণ্য ১৬", price: 780, icon: "👕", sizes: ["M", "L", "XL", "XXL"] },
+  { id: 17, name: "পণ্য ১৭", price: 980, icon: "👔", sizes: ["M", "L", "XL", "XXL"] },
+  { id: 18, name: "পণ্য ১৮", price: 1150, icon: "👖", sizes: ["৩০", "৩২", "৩৪", "৩৬"] },
+  { id: 19, name: "পণ্য ১৯", price: 890, icon: "🧥", sizes: ["M", "L", "XL", "XXL"] },
+  { id: 20, name: "পণ্য ২০", price: 1050, icon: "👘", sizes: ["M", "L", "XL", "XXL"] },
+  { id: 21, name: "পণ্য ২১", price: 720, icon: "👗", sizes: ["M", "L", "XL"] },
+  { id: 22, name: "পণ্য ২২", price: 580, icon: "👚", sizes: ["M", "L", "XL"] },
+  { id: 23, name: "পণ্য ২৩", price: 640, icon: "👕", sizes: ["M", "L", "XL", "XXL"] },
+  { id: 24, name: "পণ্য ২৪", price: 820, icon: "👔", sizes: ["M", "L", "XL", "XXL"] },
+  { id: 25, name: "পণ্য ২৫", price: 1300, icon: "👖", sizes: ["৩০", "৩২", "৩৪", "৩৬"] },
+  { id: 26, name: "পণ্য ২৬", price: 990, icon: "🧥", sizes: ["M", "L", "XL", "XXL"] },
+  { id: 27, name: "পণ্য ২৭", price: 1120, icon: "👘", sizes: ["M", "L", "XL", "XXL"] },
+  { id: 28, name: "পণ্য ২৮", price: 860, icon: "👗", sizes: ["M", "L", "XL"] },
+  { id: 29, name: "পণ্য ২৯", price: 540, icon: "👚", sizes: ["M", "L", "XL"] },
+  { id: 30, name: "পণ্য ৩০", price: 690, icon: "👕", sizes: ["M", "L", "XL", "XXL"] },
+  { id: 31, name: "পণ্য ৩১", price: 840, icon: "👔", sizes: ["M", "L", "XL", "XXL"] },
+  { id: 32, name: "পণ্য ৩২", price: 1220, icon: "👖", sizes: ["৩০", "৩২", "৩৪", "৩৬"] },
+  { id: 33, name: "পণ্য ৩৩", price: 940, icon: "🧥", sizes: ["M", "L", "XL", "XXL"] },
+  { id: 34, name: "পণ্য ৩৪", price: 1080, icon: "👘", sizes: ["M", "L", "XL", "XXL"] },
+  { id: 35, name: "পণ্য ৩৫", price: 790, icon: "👗", sizes: ["M", "L", "XL"] }
+];
 
-function addCart(name,price,sizeId){
- let size=document.getElementById(sizeId).value;
- if(!size){
-  alert("অনুগ্রহ করে সাইজ নির্বাচন করুন।");
-  return;
- }
- cart.push({name:name,price:price,size:size});
- showCart();
- alert(name+" ("+size+") কার্টে যোগ হয়েছে!");
+function renderProducts() {
+  const grid = document.getElementById("productsGrid");
+  document.getElementById("productCount").innerText = productsData.length;
+
+  grid.innerHTML = productsData.map(item => {
+    const optionsHtml = '<option value="">সাইজ নির্বাচন করুন</option>' +
+      item.sizes.map(sz => `<option value="${sz}">${sz}</option>`).join("");
+
+    return `
+      <div class="product" onclick="openProductOrder(event, ${item.id})">
+        <div class="pic">${item.icon}</div>
+        <h3>${item.name}</h3>
+        <p class="price">${item.price} টাকা</p>
+        <select id="size-prod-${item.id}" onclick="event.stopPropagation()">
+          ${optionsHtml}
+        </select>
+        <span class="tap-hint">সাইজ নিয়ে পণ্যে ক্লিক করুন</span>
+      </div>
+    `;
+  }).join("");
 }
 
-function getSubtotal(){
- return cart.reduce(function(sum,item){
-  return sum+item.price;
- },0);
+let currentOrder = { name: "", price: 0, size: "", orderNo: "" };
+
+function generateOrderNumber() {
+  const randomDigits = Math.floor(1000 + Math.random() * 9000);
+  return "KB-" + randomDigits;
 }
 
-function updateTotals(){
- let subtotal=getSubtotal();
- let delivery=Number(document.getElementById("area").value);
- document.getElementById("subtotal").innerText=subtotal;
- document.getElementById("deliveryFee").innerText=delivery;
- document.getElementById("total").innerText=subtotal+delivery;
+function openProductOrder(event, productId) {
+  if (event.target.tagName === "SELECT" || event.target.tagName === "OPTION") {
+    return;
+  }
+
+  const product = productsData.find(p => p.id === productId);
+  if (!product) return;
+
+  const sizeValue = document.getElementById("size-prod-" + productId).value;
+  if (!sizeValue) {
+    alert("আগে পণ্যের সাইজ নির্বাচন করুন, তারপর পণ্যের উপর ক্লিক করুন।");
+    return;
+  }
+
+  const orderNo = generateOrderNumber();
+  currentOrder = {
+    name: product.name,
+    price: product.price,
+    size: sizeValue,
+    orderNo: orderNo
+  };
+
+  document.getElementById("orderNumber").innerText = orderNo;
+  document.getElementById("selectedProductName").innerText = product.name;
+  document.getElementById("selectedProductSize").innerText = sizeValue;
+  document.getElementById("selectedProductPrice").innerText = product.price;
+
+  document.getElementById("customerName").value = "";
+  document.getElementById("customerAddress").value = "";
+  document.getElementById("customerPhone").value = "";
+  document.getElementById("deliveryZone").value = "60";
+
+  calculateTotal();
+  document.getElementById("orderModal").style.display = "flex";
 }
 
-function showCart(){
- let html="";
-
- cart.forEach(function(item,index){
-  html+=item.name+" (সাইজ: "+item.size+") - "+item.price+" টাকা ";
-  html+='<button onclick="removeItem('+index+')">❌</button><br><br>';
- });
-
- document.getElementById("cartItems").innerHTML=html || "কার্ট খালি।";
- updateTotals();
+function closeOrderModal() {
+  document.getElementById("orderModal").style.display = "none";
 }
 
-function removeItem(index){
- cart.splice(index,1);
- showCart();
+function outsideClose(event) {
+  if (event.target.id === "orderModal") {
+    closeOrderModal();
+  }
 }
 
-function placeOrder(){
- let name=document.getElementById("customer").value.trim();
- let phone=document.getElementById("phone").value.trim();
- let address=document.getElementById("address").value.trim();
- let areaSelect=document.getElementById("area");
- let delivery=Number(areaSelect.value);
- let areaLabel=areaSelect.options[areaSelect.selectedIndex].getAttribute("data-label");
- let number=document.getElementById("whatsapp").value;
+function calculateTotal() {
+  const delivery = Number(document.getElementById("deliveryZone").value);
+  const total = currentOrder.price + delivery;
 
- if(cart.length===0){
-  alert("আগে কার্টে পণ্য যোগ করুন।");
-  return;
- }
-
- if(!name || !phone || !address){
-  alert("নাম, মোবাইল ও ঠিকানা পূরণ করুন।");
-  return;
- }
-
- let message="কাপড়-বাজার অর্ডার\n";
- message+="নাম: "+name+"\n";
- message+="মোবাইল: "+phone+"\n";
- message+="ঠিকানা: "+address+"\n";
- message+="এলাকা: "+areaLabel+"\n";
- message+="পেমেন্ট: Cash on Delivery\n";
- message+="পণ্যের তালিকা:\n";
-
- let subtotal=0;
- cart.forEach(function(item){
-  message+=item.name+" | সাইজ: "+item.size+" - "+item.price+" টাকা\n";
-  subtotal+=item.price;
- });
-
- let grandTotal=subtotal+delivery;
- message+="পণ্যের মূল্য: "+subtotal+" টাকা\n";
- message+="ডেলিভারি চার্জ: "+delivery+" টাকা\n";
- message+="সর্বমোট মূল্য: "+grandTotal+" টাকা";
-
- let link="https://wa.me/"+number+"?text="+encodeURIComponent(message);
-
- window.open(link,"_blank");
+  document.getElementById("sumProduct").innerText = currentOrder.price;
+  document.getElementById("sumDelivery").innerText = delivery;
+  document.getElementById("sumTotal").innerText = total;
 }
 
-updateTotals();
+function submitWhatsAppOrder() {
+  const name = document.getElementById("customerName").value.trim();
+  const address = document.getElementById("customerAddress").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const zoneSelect = document.getElementById("deliveryZone");
+  const delivery = Number(zoneSelect.value);
+  const areaText = zoneSelect.options[zoneSelect.selectedIndex].getAttribute("data-area");
+  const whatsapp = document.getElementById("whatsappNum").value;
+
+  if (!name || !address || !phone) {
+    alert("নাম, ঠিকানা এবং মোবাইল নম্বর পূরণ করুন।");
+    return;
+  }
+
+  const total = currentOrder.price + delivery;
+
+  const message =
+    "কাপড়-বাজার নতুন অর্ডার\n" +
+    "অর্ডার নম্বর: " + currentOrder.orderNo + "\n" +
+    "-------------------\n" +
+    "পণ্য: " + currentOrder.name + "\n" +
+    "সাইজ: " + currentOrder.size + "\n" +
+    "পণ্যের দাম: " + currentOrder.price + " টাকা\n" +
+    "ডেলিভারি এলাকা: " + areaText + "\n" +
+    "ডেলিভারি চার্জ: " + delivery + " টাকা\n" +
+    "সর্বমোট: " + total + " টাকা\n" +
+    "-------------------\n" +
+    "নাম: " + name + "\n" +
+    "ঠিকানা: " + address + "\n" +
+    "মোবাইল: " + phone + "\n" +
+    "পেমেন্ট সিস্টেম: ক্যাশ অন ডেলিভারি (পেমেন্ট নগদে করবেন না)";
+
+  const url = "https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(message);
+  window.open(url, "_blank");
+}
+
+renderProducts();
 </script>
 
 </body>
