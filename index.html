@@ -79,6 +79,10 @@ button{
  border-radius:12px;
  margin-top:25px;
 }
+.summary-line{
+ margin:6px 0;
+ font-size:16px;
+}
 .cod-box{
  background:#eef8f2;
  border:1px solid #9fd2b4;
@@ -187,7 +191,10 @@ footer{
 <section class="cart" id="cart">
 <h2>🛒 আপনার শপিং কার্ট</h2>
 <div id="cartItems">এখনো কোনো পণ্য যোগ করেননি।</div>
-<h3>মোট: <span id="total">0</span> টাকা</h3>
+
+<p class="summary-line">পণ্যের মূল্য: <span id="subtotal">0</span> টাকা</p>
+<p class="summary-line">ডেলিভারি চার্জ: <span id="deliveryFee">60</span> টাকা</p>
+<h3>সর্বমোট: <span id="total">60</span> টাকা</h3>
 
 <div class="cod-box">
 💵 পেমেন্ট পদ্ধতি: Cash on Delivery (পণ্য হাতে পাওয়ার পর টাকা পরিশোধ করবেন)
@@ -198,6 +205,12 @@ footer{
 <input id="customer" placeholder="আপনার নাম লিখুন">
 <input id="phone" type="tel" placeholder="আপনার মোবাইল নম্বর">
 <textarea id="address" placeholder="আপনার সম্পূর্ণ ঠিকানা"></textarea>
+
+<label>ডেলিভারি এলাকা নির্বাচন করুন</label>
+<select id="area" onchange="updateTotals()">
+  <option value="60" data-label="ঢাকার ভেতরে (৬০ টাকা)">ঢাকার ভেতরে — ৬০ টাকা</option>
+  <option value="120" data-label="ঢাকার বাইরে (১২০ টাকা)">ঢাকার বাইরে — ১২০ টাকা</option>
+</select>
 
 <label>কোন WhatsApp নম্বরে অর্ডার পাঠাবেন?</label>
 <select id="whatsapp">
@@ -233,18 +246,30 @@ function addCart(name,price,sizeId){
  alert(name+" ("+size+") কার্টে যোগ হয়েছে!");
 }
 
+function getSubtotal(){
+ return cart.reduce(function(sum,item){
+  return sum+item.price;
+ },0);
+}
+
+function updateTotals(){
+ let subtotal=getSubtotal();
+ let delivery=Number(document.getElementById("area").value);
+ document.getElementById("subtotal").innerText=subtotal;
+ document.getElementById("deliveryFee").innerText=delivery;
+ document.getElementById("total").innerText=subtotal+delivery;
+}
+
 function showCart(){
  let html="";
- let total=0;
 
  cart.forEach(function(item,index){
-  total+=item.price;
   html+=item.name+" (সাইজ: "+item.size+") - "+item.price+" টাকা ";
   html+='<button onclick="removeItem('+index+')">❌</button><br><br>';
  });
 
  document.getElementById("cartItems").innerHTML=html || "কার্ট খালি।";
- document.getElementById("total").innerText=total;
+ updateTotals();
 }
 
 function removeItem(index){
@@ -256,6 +281,9 @@ function placeOrder(){
  let name=document.getElementById("customer").value.trim();
  let phone=document.getElementById("phone").value.trim();
  let address=document.getElementById("address").value.trim();
+ let areaSelect=document.getElementById("area");
+ let delivery=Number(areaSelect.value);
+ let areaLabel=areaSelect.options[areaSelect.selectedIndex].getAttribute("data-label");
  let number=document.getElementById("whatsapp").value;
 
  if(cart.length===0){
@@ -272,21 +300,27 @@ function placeOrder(){
  message+="নাম: "+name+"\n";
  message+="মোবাইল: "+phone+"\n";
  message+="ঠিকানা: "+address+"\n";
+ message+="এলাকা: "+areaLabel+"\n";
  message+="পেমেন্ট: Cash on Delivery\n";
  message+="পণ্যের তালিকা:\n";
 
- let total=0;
+ let subtotal=0;
  cart.forEach(function(item){
   message+=item.name+" | সাইজ: "+item.size+" - "+item.price+" টাকা\n";
-  total+=item.price;
+  subtotal+=item.price;
  });
 
- message+="মোট মূল্য: "+total+" টাকা";
+ let grandTotal=subtotal+delivery;
+ message+="পণ্যের মূল্য: "+subtotal+" টাকা\n";
+ message+="ডেলিভারি চার্জ: "+delivery+" টাকা\n";
+ message+="সর্বমোট মূল্য: "+grandTotal+" টাকা";
 
  let link="https://wa.me/"+number+"?text="+encodeURIComponent(message);
 
  window.open(link,"_blank");
 }
+
+updateTotals();
 </script>
 
 </body>
