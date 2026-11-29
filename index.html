@@ -19,57 +19,49 @@ header{
  text-align:center;
  padding:24px 10px;
 }
-header h1{color:#ffd700;margin:0}
+header h1{color:#ffd700;margin:0;font-size:36px}
+header p{margin:8px 0 0;font-size:15px}
 nav{
  background:#092b1d;
  padding:14px;
  text-align:center;
 }
-nav a, nav button.nav-btn{
+nav a{
  color:white;
  text-decoration:none;
- margin:6px 10px;
- background:transparent;
- border:0;
+ margin:12px;
  font-size:15px;
- cursor:pointer;
-}
-nav button.nav-btn{
- background:#234e3b;
- color:#ffd700;
- padding:7px 14px;
- border-radius:6px;
- font-weight:bold;
- border:1px solid #3c755b;
 }
 .hero{
  background:linear-gradient(120deg,#145c3c,#26875a);
  color:white;
  text-align:center;
- padding:45px 15px;
+ padding:55px 15px;
 }
-.hero h2{font-size:30px;margin:0 0 8px}
+.hero h2{font-size:34px;margin:0 0 10px}
+.hero p{margin:0 0 18px;font-size:16px}
 .hero button{
  background:#ffd700;
  border:0;
- padding:12px 24px;
+ padding:13px 25px;
  border-radius:7px;
  cursor:pointer;
  font-weight:bold;
- margin-top:8px;
+ font-size:15px;
+ color:#111;
 }
-.container{padding:25px;max-width:1200px;margin:auto}
-h2.section-title{text-align:center;color:#123d2b;margin-bottom:20px}
+.container{padding:25px;max-width:1150px;margin:auto}
+h2.section-title{text-align:center;color:#123d2b;margin-bottom:22px;font-size:28px}
 
-/* অ্যাডমিন ছবি বসানোর প্যানেল */
+/* গোপন অ্যাডমিন ছবি বসানোর প্যানেল */
 .photo-manager{
  display:none;
  background:#ffffff;
  border:2px solid #176b45;
- border-radius:14px;
+ border-radius:12px;
  padding:20px;
- margin-bottom:28px;
- box-shadow:0 6px 20px rgba(0,0,0,0.08);
+ margin-bottom:26px;
+ box-shadow:0 6px 20px rgba(0,0,0,0.1);
 }
 .photo-manager-header{
  display:flex;
@@ -83,15 +75,6 @@ h2.section-title{text-align:center;color:#123d2b;margin-bottom:20px}
 }
 .photo-manager-header h3{margin:0;color:#123d2b}
 .mgr-actions{display:flex;flex-wrap:wrap;gap:8px}
-.btn-lock{
- background:#fff4d6;
- color:#7a5600;
- border:1px solid #e6c567;
- padding:8px 12px;
- border-radius:7px;
- cursor:pointer;
- font-weight:bold;
-}
 .btn-reset{
  background:#ffe8e8;
  color:#a61b1b;
@@ -114,7 +97,7 @@ h2.section-title{text-align:center;color:#123d2b;margin-bottom:20px}
  max-height:380px;
  overflow-y:auto;
  display:grid;
- grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+ grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
  gap:12px;
 }
 .photo-row{
@@ -127,8 +110,8 @@ h2.section-title{text-align:center;color:#123d2b;margin-bottom:20px}
  background:#fafcfb;
 }
 .thumb-preview{
- width:58px;
- height:58px;
+ width:56px;
+ height:56px;
  border-radius:8px;
  object-fit:cover;
  background:#eef3f0;
@@ -156,15 +139,15 @@ h2.section-title{text-align:center;color:#123d2b;margin-bottom:20px}
  cursor:pointer;
 }
 
-/* পণ্যের গ্রিড */
+/* ঠিক আপনার স্ক্রিনশটের মতো কার্ড ডিজাইন */
 .products{
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:18px;
+ gap:20px;
 }
 .product{
  background:white;
- padding:18px;
+ padding:20px;
  border-radius:12px;
  text-align:center;
  box-shadow:0 2px 9px #ddd;
@@ -178,30 +161,31 @@ h2.section-title{text-align:center;color:#123d2b;margin-bottom:20px}
  border-color:#176b45;
 }
 .product .pic-box{
- height:155px;
+ height:120px;
  display:flex;
  align-items:center;
  justify-content:center;
  margin-bottom:8px;
- border-radius:10px;
- background:#f7faf8;
+ border-radius:8px;
  overflow:hidden;
 }
-.product .pic-emoji{font-size:72px;line-height:1}
+.product .pic-emoji{font-size:78px;line-height:1}
 .product img.prod-photo{
  width:100%;
  height:100%;
  object-fit:cover;
+ border-radius:8px;
 }
-.product h3{margin:8px 0 4px;font-size:18px}
-.price{color:#13834c;font-weight:bold;font-size:17px;margin:6px 0 10px}
+.product h3{margin:8px 0 4px;font-size:18px;color:#111}
+.price{color:#13834c;font-weight:bold;font-size:17px;margin:6px 0 12px}
 .product select{
  width:100%;
- padding:9px;
+ padding:10px;
  border:1px solid #bbb;
  border-radius:7px;
  font-size:14px;
  background:#fff;
+ color:#222;
  cursor:pointer;
 }
 .tap-hint{
@@ -323,6 +307,10 @@ footer{
  padding:25px;
  margin-top:35px;
 }
+.secret-copy{
+ cursor:pointer;
+ user-select:none;
+}
 </style>
 </head>
 
@@ -336,7 +324,6 @@ footer{
 <nav>
 <a href="#">হোম</a>
 <a href="#products">পণ্য (<span id="productCount">35</span>)</a>
-<button class="nav-btn" onclick="openAdminPhotoManager()">🔐 অ্যাডমিন ছবি</button>
 <a href="#contact">যোগাযোগ</a>
 </nav>
 
@@ -350,15 +337,14 @@ footer{
 
 <main class="container">
 
-<!-- শুধুমাত্র অ্যাডমিন পিন দিয়ে খোলার ছবি বসানোর প্যানেল -->
+<!-- গোপন অ্যাডমিন ছবি বসানোর প্যানেল -->
 <section class="photo-manager" id="photoManager">
   <div class="photo-manager-header">
     <div>
-      <h3>🖼️ কাপড়ের ছবি বসানোর প্যানেল (শুধুমাত্র অ্যাডমিন)</h3>
-      <small style="color:#555;">আপনার গার্মেন্টসের কাপড়ের ছবিগুলো এখানে যুক্ত করুন।</small>
+      <h3>কাপড়ের ছবি বসানোর প্যানেল</h3>
+      <small style="color:#555;">যেকোনো পণ্যের পাশে ফাইল থেকে ছবি বেছে নিন।</small>
     </div>
     <div class="mgr-actions">
-      <button class="btn-lock" onclick="lockAdminSession()">লক করুন 🔒</button>
       <button class="btn-reset" onclick="clearAllPhotos()">সব ছবি মুছুন</button>
       <button class="btn-close-mgr" onclick="closePhotoManager()">বন্ধ করুন ✕</button>
     </div>
@@ -432,13 +418,13 @@ footer{
 <p>ক্যাশ অন ডেলিভারি সুবিধা | পেমেন্ট নগদে করবেন না</p>
 <p>WhatsApp: 01740154078</p>
 <p>WhatsApp: 01773128292</p>
-<p>© ২০২৬ কাপড়-বাজার</p>
+<p class="secret-copy" onclick="openSecretPhotoManager()" title="Admin">© ২০২৬ কাপড়-বাজার</p>
 </footer>
 
 <script>
 const STORAGE_KEY = "kapor_bazar_custom_photos_v1";
-const ADMIN_AUTH_KEY = "kapor_bazar_admin_unlocked_v1";
 const ADMIN_PIN = "1234";
+let adminSessionOpen = false;
 
 const productsData = [
   { id: 1, name: "পণ্য ১", price: 500, icon: "👕", sizes: ["M", "L", "XL", "XXL"] },
@@ -478,36 +464,32 @@ const productsData = [
   { id: 35, name: "পণ্য ৩৫", price: 790, icon: "👗", sizes: ["M", "L", "XL"] }
 ];
 
-function isAdminUnlocked() {
-  return sessionStorage.getItem(ADMIN_AUTH_KEY) === "yes";
-}
-
-function openAdminPhotoManager() {
-  if (!isAdminUnlocked()) {
-    const enteredPin = prompt("অ্যাডমিন ছবি প্যানেল খুলতে অ্যাডমিন পিন লিখুন:");
-    if (enteredPin === null) return;
-    if (enteredPin.trim() !== ADMIN_PIN) {
-      alert("ভুল অ্যাডমিন পিন! শুধুমাত্র অ্যাডমিন ছবি বসাতে পারবেন।");
+function openSecretPhotoManager() {
+  if (!adminSessionOpen) {
+    const pin = prompt("পিন লিখুন:");
+    if (pin === null) return;
+    if (pin.trim() !== ADMIN_PIN) {
+      alert("ভুল পিন!");
       return;
     }
-    sessionStorage.setItem(ADMIN_AUTH_KEY, "yes");
+    adminSessionOpen = true;
   }
-
   const mgr = document.getElementById("photoManager");
   mgr.style.display = "block";
   renderPhotoManager();
   mgr.scrollIntoView({ behavior: "smooth" });
 }
 
-function lockAdminSession() {
-  sessionStorage.removeItem(ADMIN_AUTH_KEY);
-  document.getElementById("photoManager").style.display = "none";
-  alert("অ্যাডমিন প্যানেল লক করা হয়েছে।");
-}
-
 function closePhotoManager() {
   document.getElementById("photoManager").style.display = "none";
 }
+
+document.addEventListener("keydown", function(e) {
+  if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "a") {
+    e.preventDefault();
+    openSecretPhotoManager();
+  }
+});
 
 function loadSavedPhotos() {
   try {
@@ -521,12 +503,12 @@ function savePhotos(photoMap) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(photoMap));
   } catch (e) {
-    alert("ছবির সাইজ বড় হয়ে যাওয়ায় ব্রাউজারে সেভ করা যায়নি। আরেকটু ছোট সাইজের ছবি ব্যবহার করুন।");
+    alert("ছবির সাইজ বড় হয়ে যাওয়ায় সেভ করা যায়নি। একটু ছোট সাইজের ছবি দিন।");
   }
 }
 
 function renderPhotoManager() {
-  if (!isAdminUnlocked()) return;
+  if (!adminSessionOpen) return;
   const photos = loadSavedPhotos();
   const rowsContainer = document.getElementById("photoManagerRows");
 
@@ -551,7 +533,7 @@ function renderPhotoManager() {
 }
 
 function handlePhotoUpload(event, productId) {
-  if (!isAdminUnlocked()) return;
+  if (!adminSessionOpen) return;
   const file = event.target.files[0];
   if (!file) return;
 
@@ -591,7 +573,7 @@ function handlePhotoUpload(event, productId) {
 }
 
 function removeSinglePhoto(productId) {
-  if (!isAdminUnlocked()) return;
+  if (!adminSessionOpen) return;
   const photos = loadSavedPhotos();
   delete photos[productId];
   savePhotos(photos);
@@ -600,7 +582,7 @@ function removeSinglePhoto(productId) {
 }
 
 function clearAllPhotos() {
-  if (!isAdminUnlocked()) return;
+  if (!adminSessionOpen) return;
   localStorage.removeItem(STORAGE_KEY);
   renderProducts();
   renderPhotoManager();
