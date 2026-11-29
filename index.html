@@ -25,28 +25,138 @@ nav{
  padding:14px;
  text-align:center;
 }
-nav a{
+nav a, nav button.nav-btn{
  color:white;
  text-decoration:none;
- margin:12px;
+ margin:6px 10px;
+ background:transparent;
+ border:0;
+ font-size:15px;
+ cursor:pointer;
+}
+nav button.nav-btn{
+ background:#234e3b;
+ color:#ffd700;
+ padding:7px 14px;
+ border-radius:6px;
+ font-weight:bold;
+ border:1px solid #3c755b;
 }
 .hero{
  background:linear-gradient(120deg,#145c3c,#26875a);
  color:white;
  text-align:center;
- padding:50px 15px;
+ padding:45px 15px;
 }
-.hero h2{font-size:32px}
+.hero h2{font-size:30px;margin:0 0 8px}
 .hero button{
  background:#ffd700;
  border:0;
- padding:13px 25px;
+ padding:12px 24px;
+ border-radius:7px;
+ cursor:pointer;
+ font-weight:bold;
+ margin-top:8px;
+}
+.container{padding:25px;max-width:1200px;margin:auto}
+h2.section-title{text-align:center;color:#123d2b;margin-bottom:20px}
+
+/* অ্যাডমিন ছবি বসানোর প্যানেল */
+.photo-manager{
+ display:none;
+ background:#ffffff;
+ border:2px solid #176b45;
+ border-radius:14px;
+ padding:20px;
+ margin-bottom:28px;
+ box-shadow:0 6px 20px rgba(0,0,0,0.08);
+}
+.photo-manager-header{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ border-bottom:1px solid #e5e5e5;
+ padding-bottom:12px;
+ margin-bottom:15px;
+}
+.photo-manager-header h3{margin:0;color:#123d2b}
+.mgr-actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn-lock{
+ background:#fff4d6;
+ color:#7a5600;
+ border:1px solid #e6c567;
+ padding:8px 12px;
  border-radius:7px;
  cursor:pointer;
  font-weight:bold;
 }
-.container{padding:25px;max-width:1200px;margin:auto}
-h2.section-title{text-align:center;color:#123d2b;margin-bottom:22px}
+.btn-reset{
+ background:#ffe8e8;
+ color:#a61b1b;
+ border:1px solid #f2b5b5;
+ padding:8px 12px;
+ border-radius:7px;
+ cursor:pointer;
+ font-weight:bold;
+}
+.btn-close-mgr{
+ background:#eee;
+ color:#222;
+ border:0;
+ padding:8px 14px;
+ border-radius:7px;
+ cursor:pointer;
+ font-weight:bold;
+}
+.photo-rows{
+ max-height:380px;
+ overflow-y:auto;
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+ gap:12px;
+}
+.photo-row{
+ border:1px solid #e2e6e4;
+ border-radius:10px;
+ padding:10px;
+ display:flex;
+ align-items:center;
+ gap:10px;
+ background:#fafcfb;
+}
+.thumb-preview{
+ width:58px;
+ height:58px;
+ border-radius:8px;
+ object-fit:cover;
+ background:#eef3f0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:28px;
+ flex-shrink:0;
+ border:1px solid #d5ddd8;
+}
+.photo-row-info{flex:1;min-width:0}
+.photo-row-info strong{display:block;font-size:14px;color:#123d2b}
+.photo-row-info span{display:block;font-size:12px;color:#555;margin-bottom:4px}
+.photo-row-info input[type="file"]{
+ font-size:12px;
+ width:100%;
+}
+.mini-clear{
+ margin-top:4px;
+ font-size:11px;
+ background:#fff;
+ border:1px solid #ccc;
+ border-radius:5px;
+ padding:3px 7px;
+ cursor:pointer;
+}
+
+/* পণ্যের গ্রিড */
 .products{
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
@@ -67,8 +177,23 @@ h2.section-title{text-align:center;color:#123d2b;margin-bottom:22px}
  box-shadow:0 6px 16px rgba(0,0,0,0.12);
  border-color:#176b45;
 }
-.product .pic{font-size:70px;line-height:1.1}
-.product h3{margin:10px 0 4px;font-size:18px}
+.product .pic-box{
+ height:155px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ margin-bottom:8px;
+ border-radius:10px;
+ background:#f7faf8;
+ overflow:hidden;
+}
+.product .pic-emoji{font-size:72px;line-height:1}
+.product img.prod-photo{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+.product h3{margin:8px 0 4px;font-size:18px}
 .price{color:#13834c;font-weight:bold;font-size:17px;margin:6px 0 10px}
 .product select{
  width:100%;
@@ -211,6 +336,7 @@ footer{
 <nav>
 <a href="#">হোম</a>
 <a href="#products">পণ্য (<span id="productCount">35</span>)</a>
+<button class="nav-btn" onclick="openAdminPhotoManager()">🔐 অ্যাডমিন ছবি</button>
 <a href="#contact">যোগাযোগ</a>
 </nav>
 
@@ -223,6 +349,23 @@ footer{
 </section>
 
 <main class="container">
+
+<!-- শুধুমাত্র অ্যাডমিন পিন দিয়ে খোলার ছবি বসানোর প্যানেল -->
+<section class="photo-manager" id="photoManager">
+  <div class="photo-manager-header">
+    <div>
+      <h3>🖼️ কাপড়ের ছবি বসানোর প্যানেল (শুধুমাত্র অ্যাডমিন)</h3>
+      <small style="color:#555;">আপনার গার্মেন্টসের কাপড়ের ছবিগুলো এখানে যুক্ত করুন।</small>
+    </div>
+    <div class="mgr-actions">
+      <button class="btn-lock" onclick="lockAdminSession()">লক করুন 🔒</button>
+      <button class="btn-reset" onclick="clearAllPhotos()">সব ছবি মুছুন</button>
+      <button class="btn-close-mgr" onclick="closePhotoManager()">বন্ধ করুন ✕</button>
+    </div>
+  </div>
+  <div class="photo-rows" id="photoManagerRows"></div>
+</section>
+
 <h2 class="section-title" id="products">আমাদের পণ্য</h2>
 <div class="products" id="productsGrid"></div>
 </main>
@@ -293,7 +436,10 @@ footer{
 </footer>
 
 <script>
-// এখানে ৩৫টি পণ্যের স্লট দেওয়া আছে। আপনি যা যা অ্যাড বা পরিবর্তন করবেন, তাই পেজে দেখাবে।
+const STORAGE_KEY = "kapor_bazar_custom_photos_v1";
+const ADMIN_AUTH_KEY = "kapor_bazar_admin_unlocked_v1";
+const ADMIN_PIN = "1234";
+
 const productsData = [
   { id: 1, name: "পণ্য ১", price: 500, icon: "👕", sizes: ["M", "L", "XL", "XXL"] },
   { id: 2, name: "পণ্য ২", price: 800, icon: "👔", sizes: ["M", "L", "XL", "XXL"] },
@@ -332,7 +478,136 @@ const productsData = [
   { id: 35, name: "পণ্য ৩৫", price: 790, icon: "👗", sizes: ["M", "L", "XL"] }
 ];
 
+function isAdminUnlocked() {
+  return sessionStorage.getItem(ADMIN_AUTH_KEY) === "yes";
+}
+
+function openAdminPhotoManager() {
+  if (!isAdminUnlocked()) {
+    const enteredPin = prompt("অ্যাডমিন ছবি প্যানেল খুলতে অ্যাডমিন পিন লিখুন:");
+    if (enteredPin === null) return;
+    if (enteredPin.trim() !== ADMIN_PIN) {
+      alert("ভুল অ্যাডমিন পিন! শুধুমাত্র অ্যাডমিন ছবি বসাতে পারবেন।");
+      return;
+    }
+    sessionStorage.setItem(ADMIN_AUTH_KEY, "yes");
+  }
+
+  const mgr = document.getElementById("photoManager");
+  mgr.style.display = "block";
+  renderPhotoManager();
+  mgr.scrollIntoView({ behavior: "smooth" });
+}
+
+function lockAdminSession() {
+  sessionStorage.removeItem(ADMIN_AUTH_KEY);
+  document.getElementById("photoManager").style.display = "none";
+  alert("অ্যাডমিন প্যানেল লক করা হয়েছে।");
+}
+
+function closePhotoManager() {
+  document.getElementById("photoManager").style.display = "none";
+}
+
+function loadSavedPhotos() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  } catch (e) {
+    return {};
+  }
+}
+
+function savePhotos(photoMap) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(photoMap));
+  } catch (e) {
+    alert("ছবির সাইজ বড় হয়ে যাওয়ায় ব্রাউজারে সেভ করা যায়নি। আরেকটু ছোট সাইজের ছবি ব্যবহার করুন।");
+  }
+}
+
+function renderPhotoManager() {
+  if (!isAdminUnlocked()) return;
+  const photos = loadSavedPhotos();
+  const rowsContainer = document.getElementById("photoManagerRows");
+
+  rowsContainer.innerHTML = productsData.map(item => {
+    const customImg = photos[item.id];
+    const thumbHtml = customImg
+      ? `<img src="${customImg}" class="thumb-preview" alt="${item.name}">`
+      : `<div class="thumb-preview">${item.icon}</div>`;
+
+    return `
+      <div class="photo-row">
+        ${thumbHtml}
+        <div class="photo-row-info">
+          <strong>${item.name}</strong>
+          <span>${item.price} টাকা</span>
+          <input type="file" accept="image/*" onchange="handlePhotoUpload(event, ${item.id})">
+          ${customImg ? `<button class="mini-clear" onclick="removeSinglePhoto(${item.id})">ছবি সরান</button>` : ""}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function handlePhotoUpload(event, productId) {
+  if (!isAdminUnlocked()) return;
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      const maxSize = 600;
+      let width = img.width;
+      let height = img.height;
+
+      if (width > height && width > maxSize) {
+        height = Math.round((height * maxSize) / width);
+        width = maxSize;
+      } else if (height > maxSize) {
+        width = Math.round((width * maxSize) / height);
+        height = maxSize;
+      }
+
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, width, height);
+
+      const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.78);
+      const photos = loadSavedPhotos();
+      photos[productId] = compressedDataUrl;
+      savePhotos(photos);
+
+      renderProducts();
+      renderPhotoManager();
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function removeSinglePhoto(productId) {
+  if (!isAdminUnlocked()) return;
+  const photos = loadSavedPhotos();
+  delete photos[productId];
+  savePhotos(photos);
+  renderProducts();
+  renderPhotoManager();
+}
+
+function clearAllPhotos() {
+  if (!isAdminUnlocked()) return;
+  localStorage.removeItem(STORAGE_KEY);
+  renderProducts();
+  renderPhotoManager();
+}
+
 function renderProducts() {
+  const photos = loadSavedPhotos();
   const grid = document.getElementById("productsGrid");
   document.getElementById("productCount").innerText = productsData.length;
 
@@ -340,9 +615,13 @@ function renderProducts() {
     const optionsHtml = '<option value="">সাইজ নির্বাচন করুন</option>' +
       item.sizes.map(sz => `<option value="${sz}">${sz}</option>`).join("");
 
+    const picContent = photos[item.id]
+      ? `<img src="${photos[item.id]}" class="prod-photo" alt="${item.name}">`
+      : `<div class="pic-emoji">${item.icon}</div>`;
+
     return `
       <div class="product" onclick="openProductOrder(event, ${item.id})">
-        <div class="pic">${item.icon}</div>
+        <div class="pic-box">${picContent}</div>
         <h3>${item.name}</h3>
         <p class="price">${item.price} টাকা</p>
         <select id="size-prod-${item.id}" onclick="event.stopPropagation()">
