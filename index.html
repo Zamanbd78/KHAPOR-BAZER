@@ -36,14 +36,14 @@ nav a{
  background:linear-gradient(120deg,#145c3c,#26875a);
  color:white;
  text-align:center;
- padding:55px 15px;
+ padding:50px 15px;
 }
-.hero h2{font-size:34px;margin:0 0 10px}
+.hero h2{font-size:32px;margin:0 0 10px}
 .hero p{margin:0 0 18px;font-size:16px}
 .hero button{
  background:#ffd700;
  border:0;
- padding:13px 25px;
+ padding:12px 24px;
  border-radius:7px;
  cursor:pointer;
  font-weight:bold;
@@ -51,95 +51,83 @@ nav a{
  color:#111;
 }
 .container{padding:25px;max-width:1150px;margin:auto}
-h2.section-title{text-align:center;color:#123d2b;margin-bottom:22px;font-size:28px}
+h2.section-title{text-align:center;color:#123d2b;margin-bottom:20px;font-size:28px}
 
-/* গোপন অ্যাডমিন ছবি বসানোর প্যানেল */
-.photo-manager{
- display:none;
+/* সরাসরি ছবি বসানোর বক্স */
+.upload-box{
  background:#ffffff;
  border:2px solid #176b45;
  border-radius:12px;
- padding:20px;
- margin-bottom:26px;
- box-shadow:0 6px 20px rgba(0,0,0,0.1);
+ padding:18px;
+ margin-bottom:28px;
+ box-shadow:0 4px 14px rgba(0,0,0,0.06);
 }
-.photo-manager-header{
+.upload-box-top{
  display:flex;
  flex-wrap:wrap;
  justify-content:space-between;
  align-items:center;
  gap:10px;
- border-bottom:1px solid #e5e5e5;
- padding-bottom:12px;
- margin-bottom:15px;
+ margin-bottom:14px;
+ padding-bottom:10px;
+ border-bottom:1px solid #e4e8e6;
 }
-.photo-manager-header h3{margin:0;color:#123d2b}
-.mgr-actions{display:flex;flex-wrap:wrap;gap:8px}
-.btn-reset{
- background:#ffe8e8;
+.upload-box-top h3{margin:0;color:#123d2b;font-size:20px}
+.clear-all-btn{
+ background:#ffe6e6;
  color:#a61b1b;
- border:1px solid #f2b5b5;
- padding:8px 12px;
- border-radius:7px;
- cursor:pointer;
- font-weight:bold;
-}
-.btn-close-mgr{
- background:#eee;
- color:#222;
- border:0;
+ border:1px solid #ebb5b5;
  padding:8px 14px;
  border-radius:7px;
  cursor:pointer;
  font-weight:bold;
 }
-.photo-rows{
- max-height:380px;
+.upload-list{
+ max-height:320px;
  overflow-y:auto;
  display:grid;
- grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
- gap:12px;
+ grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+ gap:10px;
 }
-.photo-row{
- border:1px solid #e2e6e4;
- border-radius:10px;
+.upload-item{
+ border:1px solid #dfe5e2;
+ border-radius:9px;
  padding:10px;
  display:flex;
  align-items:center;
  gap:10px;
  background:#fafcfb;
 }
-.thumb-preview{
- width:56px;
- height:56px;
- border-radius:8px;
+.mini-thumb{
+ width:52px;
+ height:52px;
+ border-radius:7px;
  object-fit:cover;
  background:#eef3f0;
  display:flex;
  align-items:center;
  justify-content:center;
- font-size:28px;
+ font-size:26px;
  flex-shrink:0;
- border:1px solid #d5ddd8;
 }
-.photo-row-info{flex:1;min-width:0}
-.photo-row-info strong{display:block;font-size:14px;color:#123d2b}
-.photo-row-info span{display:block;font-size:12px;color:#555;margin-bottom:4px}
-.photo-row-info input[type="file"]{
- font-size:12px;
+.upload-item-details{flex:1;min-width:0}
+.upload-item-details strong{display:block;font-size:14px;color:#123d2b}
+.upload-item-details input[type="file"]{
+ margin-top:5px;
  width:100%;
+ font-size:12px;
 }
-.mini-clear{
- margin-top:4px;
- font-size:11px;
+.remove-one-btn{
+ margin-top:5px;
  background:#fff;
  border:1px solid #ccc;
  border-radius:5px;
- padding:3px 7px;
+ padding:3px 8px;
+ font-size:11px;
  cursor:pointer;
 }
 
-/* ঠিক আপনার স্ক্রিনশটের মতো কার্ড ডিজাইন */
+/* পণ্যের কার্ড */
 .products{
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
@@ -161,7 +149,7 @@ h2.section-title{text-align:center;color:#123d2b;margin-bottom:22px;font-size:28
  border-color:#176b45;
 }
 .product .pic-box{
- height:120px;
+ height:130px;
  display:flex;
  align-items:center;
  justify-content:center;
@@ -199,7 +187,7 @@ h2.section-title{text-align:center;color:#123d2b;margin-bottom:22px;font-size:28
  font-weight:bold;
 }
 
-/* অর্ডার মডাল / ফরম্যাট বক্স */
+/* অর্ডার মডাল */
 .modal-overlay{
  display:none;
  position:fixed;
@@ -235,7 +223,6 @@ h2.section-title{text-align:center;color:#123d2b;margin-bottom:22px;font-size:28
  cursor:pointer;
  font-weight:bold;
 }
-.close-btn:hover{background:#ddd}
 .order-badge{
  background:#fff8d6;
  border:1px solid #f0d55a;
@@ -307,10 +294,6 @@ footer{
  padding:25px;
  margin-top:35px;
 }
-.secret-copy{
- cursor:pointer;
- user-select:none;
-}
 </style>
 </head>
 
@@ -330,33 +313,30 @@ footer{
 <section class="hero">
 <h2>স্বাগতম কাপড়-বাজার-এ</h2>
 <p>আগে সাইজ বেছে নিন, তারপর পণ্যে ক্লিক করে অর্ডার করুন</p>
-<button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
-পণ্য দেখুন
+<button onclick="document.getElementById('uploadSection').scrollIntoView({behavior:'smooth'})">
+কাপড়ের ছবি বসান
 </button>
 </section>
 
 <main class="container">
+<h2 class="section-title" id="products">আমাদের পণ্য</h2>
 
-<!-- গোপন অ্যাডমিন ছবি বসানোর প্যানেল -->
-<section class="photo-manager" id="photoManager">
-  <div class="photo-manager-header">
+<!-- সরাসরি এখান থেকেই ছবি বসাবেন -->
+<section class="upload-box" id="uploadSection">
+  <div class="upload-box-top">
     <div>
-      <h3>কাপড়ের ছবি বসানোর প্যানেল</h3>
-      <small style="color:#555;">যেকোনো পণ্যের পাশে ফাইল থেকে ছবি বেছে নিন।</small>
+      <h3>কাপড়ের ছবি বসানোর জায়গা</h3>
+      <small style="color:#555;">যেকোনো পণ্যের পাশে ফাইল থেকে ছবি বেছে নিন—সঙ্গে সঙ্গে নিচের কার্ডে ছবি বসে যাবে।</small>
     </div>
-    <div class="mgr-actions">
-      <button class="btn-reset" onclick="clearAllPhotos()">সব ছবি মুছুন</button>
-      <button class="btn-close-mgr" onclick="closePhotoManager()">বন্ধ করুন ✕</button>
-    </div>
+    <button class="clear-all-btn" onclick="clearAllPhotos()">সব ছবি মুছুন</button>
   </div>
-  <div class="photo-rows" id="photoManagerRows"></div>
+  <div class="upload-list" id="uploadList"></div>
 </section>
 
-<h2 class="section-title" id="products">আমাদের পণ্য</h2>
 <div class="products" id="productsGrid"></div>
 </main>
 
-<!-- পণ্যে ক্লিক করলে এই অর্ডার ফরম্যাট আসবে -->
+<!-- অর্ডার মডাল -->
 <div class="modal-overlay" id="orderModal" onclick="outsideClose(event)">
   <div class="modal-box">
     <button class="close-btn" onclick="closeOrderModal()" aria-label="বন্ধ করুন">✕</button>
@@ -418,13 +398,11 @@ footer{
 <p>ক্যাশ অন ডেলিভারি সুবিধা | পেমেন্ট নগদে করবেন না</p>
 <p>WhatsApp: 01740154078</p>
 <p>WhatsApp: 01773128292</p>
-<p class="secret-copy" onclick="openSecretPhotoManager()" title="Admin">© ২০২৬ কাপড়-বাজার</p>
+<p>© ২০২৬ কাপড়-বাজার</p>
 </footer>
 
 <script>
-const STORAGE_KEY = "kapor_bazar_custom_photos_v1";
-const ADMIN_PIN = "1234";
-let adminSessionOpen = false;
+const STORAGE_KEY = "kapor_bazar_simple_photos_v1";
 
 const productsData = [
   { id: 1, name: "পণ্য ১", price: 500, icon: "👕", sizes: ["M", "L", "XL", "XXL"] },
@@ -464,33 +442,6 @@ const productsData = [
   { id: 35, name: "পণ্য ৩৫", price: 790, icon: "👗", sizes: ["M", "L", "XL"] }
 ];
 
-function openSecretPhotoManager() {
-  if (!adminSessionOpen) {
-    const pin = prompt("পিন লিখুন:");
-    if (pin === null) return;
-    if (pin.trim() !== ADMIN_PIN) {
-      alert("ভুল পিন!");
-      return;
-    }
-    adminSessionOpen = true;
-  }
-  const mgr = document.getElementById("photoManager");
-  mgr.style.display = "block";
-  renderPhotoManager();
-  mgr.scrollIntoView({ behavior: "smooth" });
-}
-
-function closePhotoManager() {
-  document.getElementById("photoManager").style.display = "none";
-}
-
-document.addEventListener("keydown", function(e) {
-  if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "a") {
-    e.preventDefault();
-    openSecretPhotoManager();
-  }
-});
-
 function loadSavedPhotos() {
   try {
     return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
@@ -507,25 +458,23 @@ function savePhotos(photoMap) {
   }
 }
 
-function renderPhotoManager() {
-  if (!adminSessionOpen) return;
+function renderUploadList() {
   const photos = loadSavedPhotos();
-  const rowsContainer = document.getElementById("photoManagerRows");
+  const list = document.getElementById("uploadList");
 
-  rowsContainer.innerHTML = productsData.map(item => {
+  list.innerHTML = productsData.map(item => {
     const customImg = photos[item.id];
-    const thumbHtml = customImg
-      ? `<img src="${customImg}" class="thumb-preview" alt="${item.name}">`
-      : `<div class="thumb-preview">${item.icon}</div>`;
+    const thumb = customImg
+      ? `<img src="${customImg}" class="mini-thumb" alt="${item.name}">`
+      : `<div class="mini-thumb">${item.icon}</div>`;
 
     return `
-      <div class="photo-row">
-        ${thumbHtml}
-        <div class="photo-row-info">
-          <strong>${item.name}</strong>
-          <span>${item.price} টাকা</span>
+      <div class="upload-item">
+        ${thumb}
+        <div class="upload-item-details">
+          <strong>${item.name} (${item.price} টাকা)</strong>
           <input type="file" accept="image/*" onchange="handlePhotoUpload(event, ${item.id})">
-          ${customImg ? `<button class="mini-clear" onclick="removeSinglePhoto(${item.id})">ছবি সরান</button>` : ""}
+          ${customImg ? `<button class="remove-one-btn" onclick="removeSinglePhoto(${item.id})">ছবি সরান</button>` : ""}
         </div>
       </div>
     `;
@@ -533,7 +482,6 @@ function renderPhotoManager() {
 }
 
 function handlePhotoUpload(event, productId) {
-  if (!adminSessionOpen) return;
   const file = event.target.files[0];
   if (!file) return;
 
@@ -565,7 +513,7 @@ function handlePhotoUpload(event, productId) {
       savePhotos(photos);
 
       renderProducts();
-      renderPhotoManager();
+      renderUploadList();
     };
     img.src = e.target.result;
   };
@@ -573,19 +521,17 @@ function handlePhotoUpload(event, productId) {
 }
 
 function removeSinglePhoto(productId) {
-  if (!adminSessionOpen) return;
   const photos = loadSavedPhotos();
   delete photos[productId];
   savePhotos(photos);
   renderProducts();
-  renderPhotoManager();
+  renderUploadList();
 }
 
 function clearAllPhotos() {
-  if (!adminSessionOpen) return;
   localStorage.removeItem(STORAGE_KEY);
   renderProducts();
-  renderPhotoManager();
+  renderUploadList();
 }
 
 function renderProducts() {
@@ -713,6 +659,7 @@ function submitWhatsAppOrder() {
   window.open(url, "_blank");
 }
 
+renderUploadList();
 renderProducts();
 </script>
 
