@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KHAPOR-BAZER</title>
+<title>কাপড়-বাজার</title>
 
 <style>
 *{box-sizing:border-box}
@@ -70,6 +69,8 @@ button{
  border:0;
  padding:12px 18px;
  border-radius:7px;
+ width:100%;
+ margin-top:6px;
 }
 .buy:hover{background:#0c482c}
 .cart{
@@ -77,6 +78,16 @@ button{
  padding:20px;
  border-radius:12px;
  margin-top:25px;
+}
+.cod-box{
+ background:#eef8f2;
+ border:1px solid #9fd2b4;
+ color:#0f4c2e;
+ padding:10px 12px;
+ border-radius:7px;
+ margin:8px 0 12px;
+ font-size:14px;
+ font-weight:bold;
 }
 input,textarea,select{
  width:100%;
@@ -99,7 +110,7 @@ footer{
 <body>
 
 <header>
-<h1>KHAPOR-BAZER</h1>
+<h1>কাপড়-বাজার</h1>
 <p>আপনার পছন্দের পোশাকের বিশ্বস্ত ঠিকানা</p>
 </header>
 
@@ -111,8 +122,8 @@ footer{
 </nav>
 
 <section class="hero">
-<h2>স্বাগতম KHAPOR-BAZER-এ</h2>
-<p>সেরা পোশাক, সেরা দামে!</p>
+<h2>স্বাগতম কাপড়-বাজার-এ</h2>
+<p>সেরা পোশাক, সেরা দামে! সারাদেশে ক্যাশ অন ডেলিভারি সুবিধা</p>
 <button onclick="document.getElementById('products').scrollIntoView()">
 কেনাকাটা করুন
 </button>
@@ -127,7 +138,14 @@ footer{
 <div class="pic">👕</div>
 <h3>টি-শার্ট</h3>
 <p class="price">৫০০ টাকা</p>
-<button class="buy" onclick="addCart('টি-শার্ট',500)">
+<select id="size-tee">
+  <option value="">সাইজ নির্বাচন করুন</option>
+  <option value="M">M</option>
+  <option value="L">L</option>
+  <option value="XL">XL</option>
+  <option value="XXL">XXL</option>
+</select>
+<button class="buy" onclick="addCart('টি-শার্ট',500,'size-tee')">
 কার্টে যোগ করুন
 </button>
 </div>
@@ -136,7 +154,14 @@ footer{
 <div class="pic">👔</div>
 <h3>শার্ট</h3>
 <p class="price">৮০০ টাকা</p>
-<button class="buy" onclick="addCart('শার্ট',800)">
+<select id="size-shirt">
+  <option value="">সাইজ নির্বাচন করুন</option>
+  <option value="M">M</option>
+  <option value="L">L</option>
+  <option value="XL">XL</option>
+  <option value="XXL">XXL</option>
+</select>
+<button class="buy" onclick="addCart('শার্ট',800,'size-shirt')">
 কার্টে যোগ করুন
 </button>
 </div>
@@ -145,7 +170,14 @@ footer{
 <div class="pic">👖</div>
 <h3>জিন্স প্যান্ট</h3>
 <p class="price">১২০০ টাকা</p>
-<button class="buy" onclick="addCart('জিন্স প্যান্ট',1200)">
+<select id="size-jeans">
+  <option value="">সাইজ নির্বাচন করুন</option>
+  <option value="৩০">৩০</option>
+  <option value="৩২">৩২</option>
+  <option value="৩৪">৩৪</option>
+  <option value="৩৬">৩৬</option>
+</select>
+<button class="buy" onclick="addCart('জিন্স প্যান্ট',1200,'size-jeans')">
 কার্টে যোগ করুন
 </button>
 </div>
@@ -155,7 +187,11 @@ footer{
 <section class="cart" id="cart">
 <h2>🛒 আপনার শপিং কার্ট</h2>
 <div id="cartItems">এখনো কোনো পণ্য যোগ করেননি।</div>
-<h3>মোট: <span id="total">০</span> টাকা</h3>
+<h3>মোট: <span id="total">0</span> টাকা</h3>
+
+<div class="cod-box">
+💵 পেমেন্ট পদ্ধতি: Cash on Delivery (পণ্য হাতে পাওয়ার পর টাকা পরিশোধ করবেন)
+</div>
 
 <h2>অর্ডারের তথ্য</h2>
 
@@ -170,26 +206,31 @@ footer{
 </select>
 
 <button class="buy" onclick="placeOrder()">
-WhatsApp-এ অর্ডার করুন
+Cash on Delivery-তে অর্ডার করুন
 </button>
 </section>
 </main>
 
 <footer id="contact">
-<h3>KHAPOR-BAZER</h3>
-<p>আপনার কেনাকাটার বিশ্বস্ত ঠিকানা</p>
+<h3>কাপড়-বাজার</h3>
+<p>ক্যাশ অন ডেলিভারি সুবিধা | আপনার কেনাকাটার বিশ্বস্ত ঠিকানা</p>
 <p>WhatsApp: 01740154078</p>
 <p>WhatsApp: 01773128292</p>
-<p>© 2026 KHAPOR-BAZER</p>
+<p>© ২০২৬ কাপড়-বাজার</p>
 </footer>
 
 <script>
 let cart=[];
 
-function addCart(name,price){
- cart.push({name:name,price:price});
+function addCart(name,price,sizeId){
+ let size=document.getElementById(sizeId).value;
+ if(!size){
+  alert("অনুগ্রহ করে সাইজ নির্বাচন করুন।");
+  return;
+ }
+ cart.push({name:name,price:price,size:size});
  showCart();
- alert(name+" কার্টে যোগ হয়েছে!");
+ alert(name+" ("+size+") কার্টে যোগ হয়েছে!");
 }
 
 function showCart(){
@@ -198,7 +239,7 @@ function showCart(){
 
  cart.forEach(function(item,index){
   total+=item.price;
-  html+=item.name+" - "+item.price+" টাকা ";
+  html+=item.name+" (সাইজ: "+item.size+") - "+item.price+" টাকা ";
   html+='<button onclick="removeItem('+index+')">❌</button><br><br>';
  });
 
@@ -227,15 +268,16 @@ function placeOrder(){
   return;
  }
 
- let message="KHAPOR-BAZER অর্ডার\n";
+ let message="কাপড়-বাজার অর্ডার\n";
  message+="নাম: "+name+"\n";
  message+="মোবাইল: "+phone+"\n";
  message+="ঠিকানা: "+address+"\n";
+ message+="পেমেন্ট: Cash on Delivery\n";
  message+="পণ্যের তালিকা:\n";
 
  let total=0;
  cart.forEach(function(item){
-  message+=item.name+" - "+item.price+" টাকা\n";
+  message+=item.name+" | সাইজ: "+item.size+" - "+item.price+" টাকা\n";
   total+=item.price;
  });
 
