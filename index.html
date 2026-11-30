@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>কাপড়-বাজার</title>
+<title>কাপড়-বাজার</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:#f5f6f5;color:#222}
@@ -48,7 +47,7 @@ footer{background:#123d2b;color:white;text-align:center;padding:25px;margin-top:
 </head>
 <body>
 <header>
-<h1>কাপড়-বাজার</h1>
+<h1>কাপড়-বাজার</h1>
 <p>আপনার পছন্দের পোশাকের বিশ্বস্ত ঠিকানা</p>
 </header>
 <nav>
@@ -57,7 +56,7 @@ footer{background:#123d2b;color:white;text-align:center;padding:25px;margin-top:
 <a href="#contact">যোগাযোগ</a>
 </nav>
 <section class="hero">
-<h2>স্বাগতম কাপড়-বাজার-এ</h2>
+<h2>স্বাগতম কাপড়-বাজার-এ</h2>
 <p>আগে সাইজ বেছে নিন, তারপর পণ্যে ক্লিক করে অর্ডার করুন</p>
 <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">পণ্য দেখুন</button>
 </section>
@@ -87,7 +86,7 @@ footer{background:#123d2b;color:white;text-align:center;padding:25px;margin-top:
 <option value="120" data-area="ঢাকার বাইরে">ঢাকার বাইরে — ১২০ টাকা</option>
 </select>
 <div class="payment-info">
-<div><strong>পেমেন্ট সিস্টেম:</strong> ক্যাশ অন ডেলিভারি (পণ্য হাতে পাওয়ার পর টাকা দেবেন)</div>
+<div><strong>পেমেন্ট সিস্টেম:</strong> ক্যাশ অন ডেলিভারি (পণ্য হাতে পাওয়ার পর টাকা দেবেন)</div>
 <span class="no-nagad">⚠️ পেমেন্ট নগদে করবেন না।</span>
 </div>
 <div class="summary-box">
@@ -104,15 +103,15 @@ footer{background:#123d2b;color:white;text-align:center;padding:25px;margin-top:
 </div>
 </div>
 <footer id="contact">
-<h3>কাপড়-বাজার</h3>
+<h3>কাপড়-বাজার</h3>
 <p>ক্যাশ অন ডেলিভারি সুবিধা | পেমেন্ট নগদে করবেন না</p>
 <p>WhatsApp: 01740154078</p>
 <p>WhatsApp: 01773128292</p>
-<p>© ২০২৬ কাপড়-বাজার</p>
+<p>© ২০২৬ কাপড়-বাজার</p>
 </footer>
 <script>
 const IMAGE_FOLDER = "images";
-const productsData = [
+let productsData = [
 {id:1,name:"পণ্য ১",price:500,icon:"👕",file:"p1.jpg",sizes:["M","L","XL","XXL"]},
 {id:2,name:"পণ্য ২",price:800,icon:"👔",file:"p2.jpg",sizes:["M","L","XL","XXL"]},
 {id:3,name:"পণ্য ৩",price:1200,icon:"👖",file:"p3.jpg",sizes:["৩০","৩২","৩৪","৩৬"]},
@@ -165,7 +164,7 @@ return `<div class="product" onclick="openProductOrder(event,${item.id})">
 <div class="pic-box">${picContent}</div><h3>${item.name}</h3>
 <p class="price">${item.price} টাকা</p>
 <select id="size-prod-${item.id}" onclick="event.stopPropagation()">${optionsHtml}</select>
-<span class="tap-hint">সাইজ নিয়ে পণ্যে ক্লিক করুন</span></div>`;
+<span class="tap-hint">সাইজ নিয়ে পণ্যে ক্লিক করুন</span></div>`;
 }).join("");
 }
 let currentOrder={name:"",price:0,size:"",orderNo:""};
@@ -204,13 +203,13 @@ const areaText=zoneSelect.options[zoneSelect.selectedIndex].getAttribute("data-a
 const whatsapp=document.getElementById("whatsappNum").value;
 if(!name||!address||!phone){alert("নাম, ঠিকানা এবং মোবাইল নম্বর পূরণ করুন।");return}
 const total=currentOrder.price+delivery;
-const message="কাপড়-বাজার নতুন অর্ডার\n"+
+const message="কাপড়-বাজার নতুন অর্ডার\n"+
 "অর্ডার নম্বর: "+currentOrder.orderNo+"\n-------------------\n"+
 "পণ্য: "+currentOrder.name+"\nসাইজ: "+currentOrder.size+"\n"+
 "পণ্যের দাম: "+currentOrder.price+" টাকা\nডেলিভারি এলাকা: "+areaText+"\n"+
 "ডেলিভারি চার্জ: "+delivery+" টাকা\nসর্বমোট: "+total+" টাকা\n-------------------\n"+
 "নাম: "+name+"\nঠিকানা: "+address+"\nমোবাইল: "+phone+
-"\nপেমেন্ট সিস্টেম: ক্যাশ অন ডেলিভারি (পণ্য হাতে পাওয়ার পর টাকা দেবেন)";
+"\nপেমেন্ট সিস্টেম: ক্যাশ অন ডেলিভারি (পণ্য হাতে পাওয়ার পর টাকা দেবেন)";
 window.open("https://wa.me/"+whatsapp+"?text="+encodeURIComponent(message),"_blank");
 }
 renderProducts();
@@ -239,6 +238,18 @@ document.querySelector(".hero").style.backgroundImage =
 }
 }).catch(error => {
 console.error("Firebase content load error:", error);
+});
+
+/* Firestore থেকে পণ্য লোড করবে */
+db.collection("products").get().then(snap => {
+if (snap.empty) return;
+const firestoreProducts = snap.docs
+  .map(d => d.data())
+  .sort((a, b) => Number(a.id) - Number(b.id));
+productsData = firestoreProducts;
+renderProducts();
+}).catch(error => {
+console.error("Firebase products load error:", error);
 });
 </script>
 </body>
