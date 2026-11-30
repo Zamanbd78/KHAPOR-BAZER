@@ -4,19 +4,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KHAPOR-BAZER Admin</title>
+<title>কাপড়-বাজার Admin</title>
 <style>
-body{font-family:Arial;background:#f2f5f2;margin:0;padding:20px}
-.box{max-width:500px;margin:30px auto;background:white;padding:22px;border-radius:12px}
-h2{color:#145c3c}
-input,textarea,button{width:100%;padding:13px;margin:9px 0;box-sizing:border-box}
-button{background:#176b45;color:white;border:0;border-radius:6px;cursor:pointer}
+*{box-sizing:border-box}
+body{font-family:Arial,"Noto Sans Bengali",sans-serif;background:#f2f5f2;margin:0;padding:15px;color:#222}
+.box{max-width:750px;margin:20px auto;background:white;padding:20px;border-radius:12px;box-shadow:0 2px 10px #ddd}
+h2,h3{color:#145c3c}
+input,textarea,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:6px;font-size:15px}
+button{background:#176b45;color:white;border:0;cursor:pointer;font-weight:bold}
+button:hover{background:#0c482c}
+.delete{background:#b3261e}
+.edit{background:#145c3c}
 #panel{display:none}
+.product{border:1px solid #ddd;border-radius:8px;padding:12px;margin:10px 0}
+.product button{width:48%;display:inline-block}
+small{color:#666}
 </style>
 </head>
 <body>
 <div class="box">
-<h2>KHAPOR-BAZER Admin</h2>
+<h2>কাপড়-বাজার Admin Panel</h2>
 
 <div id="login">
 <h3>Admin Login</h3>
@@ -27,26 +34,46 @@ button{background:#176b45;color:white;border:0;border-radius:6px;cursor:pointer}
 </div>
 
 <div id="panel">
-<h3>ছবি ও লেখা পরিবর্তন</h3>
+<h3>ব্যানারের লেখা ও ছবি</h3>
 <label>ছবির লিংক</label>
-<input id="photo" placeholder="ছবির URL দিন">
-
+<input id="photo" placeholder="ছবির URL">
 <label>শিরোনাম</label>
-<input id="heading" placeholder="আপনার লেখা">
-
+<input id="heading" placeholder="শিরোনাম">
 <label>বিস্তারিত লেখা</label>
-<textarea id="description" rows="5" placeholder="আপনার লেখা লিখুন"></textarea>
-
-<button onclick="saveContent()">Save Changes</button>
-<button onclick="logout()">Logout</button>
+<textarea id="description" rows="3" placeholder="বিস্তারিত লেখা"></textarea>
+<button onclick="saveContent()">লেখা ও ছবি Save করুন</button>
 <p id="message"></p>
+
+<hr>
+<h3 id="formTitle">নতুন পণ্য যোগ করুন</h3>
+<input type="hidden" id="productId">
+<label>পণ্যের নাম</label>
+<input id="productName" placeholder="যেমন: সুন্দর শার্ট">
+<label>পণ্যের দাম (টাকা)</label>
+<input id="productPrice" type="number" placeholder="500">
+<label>ছবির লিংক অথবা ফাইলের নাম</label>
+<input id="productFile" placeholder="https://... অথবা p1.jpg">
+<small>ছবি না থাকলে খালি রাখুন।</small>
+<label>ছবি না থাকলে যে ইমোজি দেখাবে</label>
+<input id="productIcon" value="👕">
+<label>সাইজ (কমা দিয়ে লিখুন)</label>
+<input id="productSizes" value="M,L,XL,XXL">
+<button onclick="saveProduct()">পণ্য Save করুন</button>
+<button class="delete" onclick="clearForm()">ফরম খালি করুন</button>
+<p id="productMsg"></p>
+
+<hr>
+<h3>আপনার সব পণ্য</h3>
+<div id="productList">পণ্য লোড হচ্ছে...</div>
+
+<hr>
+<button onclick="logout()">Logout</button>
 </div>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
 <script>
 firebase.initializeApp({
  apiKey:"AIzaSyAiwXH0-0X64qIme1d4UNcSnL-ySS9hRs4",
@@ -61,6 +88,44 @@ const auth=firebase.auth();
 const db=firebase.firestore();
 const adminEmail="zamanfcibd@gmail.com";
 
+const originalProducts=[
+{id:1,name:"পণ্য ১",price:500,icon:"👕",file:"p1.jpg",sizes:["M","L","XL","XXL"]},
+{id:2,name:"পণ্য ২",price:800,icon:"👔",file:"p2.jpg",sizes:["M","L","XL","XXL"]},
+{id:3,name:"পণ্য ৩",price:1200,icon:"👖",file:"p3.jpg",sizes:["৩০","৩২","৩৪","৩৬"]},
+{id:4,name:"পণ্য ৪",price:650,icon:"🧥",file:"p4.jpg",sizes:["M","L","XL","XXL"]},
+{id:5,name:"পণ্য ৫",price:950,icon:"👘",file:"p5.jpg",sizes:["M","L","XL","XXL"]},
+{id:6,name:"পণ্য ৬",price:700,icon:"👗",file:"p6.jpg",sizes:["M","L","XL"]},
+{id:7,name:"পণ্য ৭",price:550,icon:"👚",file:"p7.jpg",sizes:["M","L","XL"]},
+{id:8,name:"পণ্য ৮",price:850,icon:"🩳",file:"p8.jpg",sizes:["M","L","XL","XXL"]},
+{id:9,name:"পণ্য ৯",price:1100,icon:"🧥",file:"p9.jpg",sizes:["M","L","XL","XXL"]},
+{id:10,name:"পণ্য ১০",price:600,icon:"👕",file:"p10.jpg",sizes:["M","L","XL","XXL"]},
+{id:11,name:"পণ্য ১১",price:750,icon:"👔",file:"p11.jpg",sizes:["M","L","XL","XXL"]},
+{id:12,name:"পণ্য ১২",price:1250,icon:"👖",file:"p12.jpg",sizes:["৩০","৩২","৩৪","৩৬"]},
+{id:13,name:"পণ্য ১৩",price:900,icon:"👘",file:"p13.jpg",sizes:["M","L","XL","XXL"]},
+{id:14,name:"পণ্য ১৪",price:1350,icon:"👗",file:"p14.jpg",sizes:["M","L","XL"]},
+{id:15,name:"পণ্য ১৫",price:520,icon:"👚",file:"p15.jpg",sizes:["M","L","XL"]},
+{id:16,name:"পণ্য ১৬",price:780,icon:"👕",file:"p16.jpg",sizes:["M","L","XL","XXL"]},
+{id:17,name:"পণ্য ১৭",price:980,icon:"👔",file:"p17.jpg",sizes:["M","L","XL","XXL"]},
+{id:18,name:"পণ্য ১৮",price:1150,icon:"👖",file:"p18.jpg",sizes:["৩০","৩২","৩৪","৩৬"]},
+{id:19,name:"পণ্য ১৯",price:890,icon:"🧥",file:"p19.jpg",sizes:["M","L","XL","XXL"]},
+{id:20,name:"পণ্য ২০",price:1050,icon:"👘",file:"p20.jpg",sizes:["M","L","XL","XXL"]},
+{id:21,name:"পণ্য ২১",price:720,icon:"👗",file:"p21.jpg",sizes:["M","L","XL"]},
+{id:22,name:"পণ্য ২২",price:580,icon:"👚",file:"p22.jpg",sizes:["M","L","XL"]},
+{id:23,name:"পণ্য ২৩",price:640,icon:"👕",file:"p23.jpg",sizes:["M","L","XL","XXL"]},
+{id:24,name:"পণ্য ২৪",price:820,icon:"👔",file:"p24.jpg",sizes:["M","L","XL","XXL"]},
+{id:25,name:"পণ্য ২৫",price:1300,icon:"👖",file:"p25.jpg",sizes:["৩০","৩২","৩৪","৩৬"]},
+{id:26,name:"পণ্য ২৬",price:990,icon:"🧥",file:"p26.jpg",sizes:["M","L","XL","XXL"]},
+{id:27,name:"পণ্য ২৭",price:1120,icon:"👘",file:"p27.jpg",sizes:["M","L","XL","XXL"]},
+{id:28,name:"পণ্য ২৮",price:860,icon:"👗",file:"p28.jpg",sizes:["M","L","XL"]},
+{id:29,name:"পণ্য ২৯",price:540,icon:"👚",file:"p29.jpg",sizes:["M","L","XL"]},
+{id:30,name:"পণ্য ৩০",price:690,icon:"👕",file:"p30.jpg",sizes:["M","L","XL","XXL"]},
+{id:31,name:"পণ্য ৩১",price:840,icon:"👔",file:"p31.jpg",sizes:["M","L","XL","XXL"]},
+{id:32,name:"পণ্য ৩২",price:1220,icon:"👖",file:"p32.jpg",sizes:["৩০","৩২","৩৪","৩৬"]},
+{id:33,name:"পণ্য ৩৩",price:940,icon:"🧥",file:"p33.jpg",sizes:["M","L","XL","XXL"]},
+{id:34,name:"পণ্য ৩৪",price:1080,icon:"👘",file:"p34.jpg",sizes:["M","L","XL","XXL"]},
+{id:35,name:"পণ্য ৩৫",price:790,icon:"👗",file:"p35.jpg",sizes:["M","L","XL"]}
+];
+
 function login(){
  const email=document.getElementById("email").value.trim();
  const password=document.getElementById("password").value;
@@ -72,17 +137,9 @@ auth.onAuthStateChanged(async user=>{
  if(user && user.email===adminEmail){
   document.getElementById("login").style.display="none";
   document.getElementById("panel").style.display="block";
-  try{
-   const doc=await db.collection("site").doc("content").get();
-   if(doc.exists){
-    const data=doc.data();
-    document.getElementById("photo").value=data.photo||"";
-    document.getElementById("heading").value=data.heading||"";
-    document.getElementById("description").value=data.description||"";
-   }
-  }catch(e){
-   document.getElementById("message").innerText="তথ্য লোড হয়নি: "+e.message;
-  }
+  await loadContent();
+  await seedProductsIfEmpty();
+  await loadProducts();
  }else{
   document.getElementById("login").style.display="block";
   document.getElementById("panel").style.display="none";
@@ -90,20 +147,128 @@ auth.onAuthStateChanged(async user=>{
  }
 });
 
+async function loadContent(){
+ try{
+  const doc=await db.collection("site").doc("content").get();
+  if(doc.exists){
+   const d=doc.data();
+   photo.value=d.photo||"";
+   heading.value=d.heading||"";
+   description.value=d.description||"";
+  }
+ }catch(e){message.innerText="তথ্য লোড হয়নি: "+e.message}
+}
+
 async function saveContent(){
  try{
   await db.collection("site").doc("content").set({
-   photo:document.getElementById("photo").value.trim(),
-   heading:document.getElementById("heading").value.trim(),
-   description:document.getElementById("description").value.trim()
+   photo:photo.value.trim(),
+   heading:heading.value.trim(),
+   description:description.value.trim()
   });
-  document.getElementById("message").innerText="সেভ হয়েছে!";
+  message.innerText="লেখা ও ছবি সেভ হয়েছে!";
+ }catch(e){message.innerText="সেভ হয়নি: "+e.message}
+}
+
+async function seedProductsIfEmpty(){
+ const snap=await db.collection("products").limit(1).get();
+ if(!snap.empty)return;
+ const batch=db.batch();
+ originalProducts.forEach(p=>{
+  batch.set(db.collection("products").doc(String(p.id)),p);
+ });
+ await batch.commit();
+}
+
+async function loadProducts(){
+ const list=document.getElementById("productList");
+ list.innerText="লোড হচ্ছে...";
+ try{
+  const snap=await db.collection("products").get();
+  const products=snap.docs.map(d=>d.data()).sort((a,b)=>a.id-b.id);
+  if(!products.length){list.innerText="কোনো পণ্য নেই";return}
+  list.innerHTML=products.map(p=>`
+   <div class="product">
+    <b>${escapeText(p.name)}</b><br>
+    দাম: ${p.price} টাকা<br>
+    <small>সাইজ: ${(p.sizes||[]).join(", ")}</small><br>
+    <button class="edit" onclick="editProduct(${p.id})">Edit</button>
+    <button class="delete" onclick="deleteProduct(${p.id})">Delete</button>
+   </div>
+  `).join("");
+ }catch(e){list.innerText="পণ্য লোড হয়নি: "+e.message}
+}
+
+function escapeText(s){
+ return String(s||"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+async function editProduct(id){
+ const doc=await db.collection("products").doc(String(id)).get();
+ if(!doc.exists)return;
+ const p=doc.data();
+ productId.value=p.id;
+ productName.value=p.name;
+ productPrice.value=p.price;
+ productFile.value=p.file||"";
+ productIcon.value=p.icon||"👕";
+ productSizes.value=(p.sizes||[]).join(",");
+ formTitle.innerText="পণ্য পরিবর্তন করুন";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function clearForm(){
+ productId.value="";
+ productName.value="";
+ productPrice.value="";
+ productFile.value="";
+ productIcon.value="👕";
+ productSizes.value="M,L,XL,XXL";
+ formTitle.innerText="নতুন পণ্য যোগ করুন";
+ productMsg.innerText="";
+}
+
+async function saveProduct(){
+ const name=productName.value.trim();
+ const price=Number(productPrice.value);
+ if(!name||!price||price<1){
+  productMsg.innerText="পণ্যের নাম ও সঠিক দাম লিখুন।";
+  return;
+ }
+ try{
+  let id=Number(productId.value);
+  if(!id){
+   const snap=await db.collection("products").get();
+   id=snap.docs.reduce((m,d)=>Math.max(m,Number(d.data().id)||0),0)+1;
+  }
+  const p={
+   id:id,
+   name:name,
+   price:price,
+   file:productFile.value.trim(),
+   icon:productIcon.value.trim()||"👕",
+   sizes:productSizes.value.split(",").map(s=>s.trim()).filter(Boolean)
+  };
+  await db.collection("products").doc(String(id)).set(p);
+  productMsg.innerText="পণ্য সেভ হয়েছে!";
+  clearForm();
+  await loadProducts();
  }catch(e){
-  document.getElementById("message").innerText="সেভ হয়নি: "+e.message;
+  productMsg.innerText="সেভ হয়নি: "+e.message;
  }
 }
 
-function logout(){auth.signOut();}
+async function deleteProduct(id){
+ if(!confirm("এই পণ্যটি মুছে ফেলবেন?"))return;
+ try{
+  await db.collection("products").doc(String(id)).delete();
+  await loadProducts();
+ }catch(e){alert("মুছতে সমস্যা হয়েছে: "+e.message)}
+}
+
+function logout(){auth.signOut()}
 </script>
 </body>
 </html>
