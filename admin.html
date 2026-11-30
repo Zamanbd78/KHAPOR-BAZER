@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KHAPOR-BAZER Admin</title>
+<style>
+body{font-family:Arial;background:#f2f5f2;margin:0;padding:20px}
+.box{max-width:500px;margin:30px auto;background:white;padding:22px;border-radius:12px}
+h2{color:#145c3c}
+input,textarea,button{width:100%;padding:13px;margin:9px 0;box-sizing:border-box}
+button{background:#176b45;color:white;border:0;border-radius:6px;cursor:pointer}
+#panel{display:none}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>KHAPOR-BAZER Admin</h2>
+
+<div id="login">
+<h3>Admin Login</h3>
+<input id="email" type="email" placeholder="Admin Gmail">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p id="loginMsg"></p>
+</div>
+
+<div id="panel">
+<h3>ছবি ও লেখা পরিবর্তন</h3>
+<label>ছবির লিংক</label>
+<input id="photo" placeholder="ছবির URL দিন">
+
+<label>শিরোনাম</label>
+<input id="heading" placeholder="আপনার লেখা">
+
+<label>বিস্তারিত লেখা</label>
+<textarea id="description" rows="5" placeholder="আপনার লেখা লিখুন"></textarea>
+
+<button onclick="saveContent()">Save Changes</button>
+<button onclick="logout()">Logout</button>
+<p id="message"></p>
+</div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+firebase.initializeApp({
+ apiKey:"AIzaSyAiwXH0-0X64qIme1d4UNcSnL-ySS9hRs4",
+ authDomain:"khapor-bazer.firebaseapp.com",
+ projectId:"khapor-bazer",
+ storageBucket:"khapor-bazer.firebasestorage.app",
+ messagingSenderId:"270695036348",
+ appId:"1:270695036348:web:08394eea49e5a9e6e767b9"
+});
+
+const auth=firebase.auth();
+const db=firebase.firestore();
+const adminEmail="zamanfcibd@gmail.com";
+
+function login(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ auth.signInWithEmailAndPassword(email,password)
+ .catch(e=>document.getElementById("loginMsg").innerText="Login হয়নি: "+e.message);
+}
+
+auth.onAuthStateChanged(async user=>{
+ if(user && user.email===adminEmail){
+  document.getElementById("login").style.display="none";
+  document.getElementById("panel").style.display="block";
+  try{
+   const doc=await db.collection("site").doc("content").get();
+   if(doc.exists){
+    const data=doc.data();
+    document.getElementById("photo").value=data.photo||"";
+    document.getElementById("heading").value=data.heading||"";
+    document.getElementById("description").value=data.description||"";
+   }
+  }catch(e){
+   document.getElementById("message").innerText="তথ্য লোড হয়নি: "+e.message;
+  }
+ }else{
+  document.getElementById("login").style.display="block";
+  document.getElementById("panel").style.display="none";
+  if(user) await auth.signOut();
+ }
+});
+
+async function saveContent(){
+ try{
+  await db.collection("site").doc("content").set({
+   photo:document.getElementById("photo").value.trim(),
+   heading:document.getElementById("heading").value.trim(),
+   description:document.getElementById("description").value.trim()
+  });
+  document.getElementById("message").innerText="সেভ হয়েছে!";
+ }catch(e){
+  document.getElementById("message").innerText="সেভ হয়নি: "+e.message;
+ }
+}
+
+function logout(){auth.signOut();}
+</script>
+</body>
+</html>
