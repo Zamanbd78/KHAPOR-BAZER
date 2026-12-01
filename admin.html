@@ -10,14 +10,17 @@
 body{font-family:Arial,"Noto Sans Bengali",sans-serif;background:#f2f5f2;margin:0;padding:15px;color:#222}
 .box{max-width:750px;margin:20px auto;background:white;padding:20px;border-radius:12px;box-shadow:0 2px 10px #ddd}
 h2,h3{color:#145c3c}
-input,textarea,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:6px;font-size:15px}
+input,textarea,button,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:6px;font-size:15px}
 button{background:#176b45;color:white;border:0;cursor:pointer;font-weight:bold}
 button:hover{background:#0c482c}
 .delete{background:#b3261e}
 .edit{background:#145c3c}
 #panel{display:none}
-.product{border:1px solid #ddd;border-radius:8px;padding:12px;margin:10px 0}
+.product,.order-card{border:1px solid #ddd;border-radius:8px;padding:12px;margin:10px 0}
 .product button{width:48%;display:inline-block}
+.order-card p{margin:7px 0;overflow-wrap:anywhere}
+.order-card strong{color:#145c3c}
+.order-card select{background:#f7faf7}
 small{color:#666}
 </style>
 </head>
@@ -65,6 +68,11 @@ small{color:#666}
 <hr>
 <h3>আপনার সব পণ্য</h3>
 <div id="productList">পণ্য লোড হচ্ছে...</div>
+
+<hr>
+<h3>গ্রাহকের অর্ডার</h3>
+<button onclick="loadOrders()">অর্ডার রিফ্রেশ করুন</button>
+<div id="orderList">অর্ডার লোড হচ্ছে...</div>
 
 <hr>
 <button onclick="logout()">Logout</button>
@@ -140,6 +148,7 @@ auth.onAuthStateChanged(async user=>{
   await loadContent();
   await seedProductsIfEmpty();
   await loadProducts();
+  await loadOrders();
  }else{
   document.getElementById("login").style.display="block";
   document.getElementById("panel").style.display="none";
@@ -190,20 +199,106 @@ async function loadProducts(){
   list.innerHTML=products.map(p=>`
    <div class="product">
     <b>${escapeText(p.name)}</b><br>
-    দাম: ${p.price} টাকা<br>
-    <small>সাইজ: ${(p.sizes||[]).join(", ")}</small><br>
-    <button class="edit" onclick="editProduct(${p.id})">Edit</button>
-    <button class="delete" onclick="deleteProduct(${p.id})">Delete</button>
+    দাম: ${escapeText(p.price)} টাকা<br>
+    <small>সাইজ: ${escapeText((p.sizes||[]).join(", "))}</small><br>
+    <button class="edit" onclick="editProduct(${Number(p.id)})">Edit</button>
+    <button class="delete" onclick="deleteProduct(${Number(p.id)})">Delete</button>
    </div>
   `).join("");
  }catch(e){list.innerText="পণ্য লোড হয়নি: "+e.message}
 }
 
 function escapeText(s){
- return String(s||"").replace(/[&<>"']/g,c=>({
+ return String(s==null?"":s).replace(/[&<>"']/g,c=>({
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
+
+/* অর্ডার লোড করার ব্যবস্থা */
+const orderStatuses=["নতুন","নিশ্চিত","প্রসেসিং","ডেলিভারির জন্য পাঠানো","সম্পন্ন","বাতিল"];
+
+async function loadOrders(){
+ const list=document.getElementById("orderList");
+ list.innerText="অর্ডার লোড হচ্ছে...";
+
+ try{
+  const snap=await db.collection("orders").get();
+
+  if(snap.empty){
+   list.innerText="এখনো কোনো অর্ডার পাওয়া যায়নি।";
+   return;
+  }
+
+  const orders=snap.docs.map(doc=>({
+   id:doc.id,
+   ...doc.data()
+  }));
+
+  orders.sort((a,b)=>{
+   const timeA=a.createdAt&&a.createdAt.toMillis?a.createdAt.toMillis():0;
+   const timeB=b.createdAt&&b.createdAt.toMillis?b.createdAt.toMillis():0;
+   return timeB-timeA;
+  });
+
+  list.innerHTML=orders.map(o=>{
+   const date=o.createdAt&&o.createdAt.toDate
+    ?o.createdAt.toDate().toLocaleString("bn-BD")
+    :"সময় পাওয়া যায়নি";
+
+   const currentStatus=orderStatuses.includes(o.status)?o.status:"নতুন";
+
+   const options=orderStatuses.map(s=>
+    `<option value="${escapeText(s)}" ${s===currentStatus?"selected":""}>${escapeText(s)}</option>`
+   ).join("");
+
+   return `
+    <div class="order-card">
+     <h3>অর্ডার: ${escapeText(o.orderNo||o.id)}</h3>
+     <p><strong>তারিখ:</strong> ${escapeText(date)}</p>
+     <p><strong>ক্রেতার নাম:</strong> ${escapeText(o.customerName)}</p>
+     <p><strong>মোবাইল:</strong> ${escapeText(o.customerPhone)}</p>
+     <p><strong>ঠিকানা:</strong> ${escapeText(o.customerAddress)}</p>
+     <hr>
+     <p><strong>পণ্যের নাম:</strong> ${escapeText(o.productName)}</p>
+     <p><strong>পণ্যের আইডি:</strong> ${escapeText(o.productId)}</p>
+     <p><strong>সাইজ:</strong> ${escapeText(o.size)}</p>
+     <p><strong>পণ্যের দাম:</strong> ${escapeText(o.productPrice)} টাকা</p>
+     <p><strong>ডেলিভারি এলাকা:</strong> ${escapeText(o.deliveryArea)}</p>
+     <p><strong>ডেলিভারি চার্জ:</strong> ${escapeText(o.deliveryCharge)} টাকা</p>
+     <p><strong>মোট টাকা:</strong> ${escapeText(o.total)} টাকা</p>
+     <p><strong>পেমেন্ট:</strong> ${escapeText(o.payment)}</p>
+     <label><strong>অর্ডারের অবস্থা পরিবর্তন করুন:</strong></label>
+     <select class="order-status" data-order-id="${escapeText(o.id)}">
+      ${options}
+     </select>
+    </div>
+   `;
+  }).join("");
+
+ }catch(e){
+  list.innerText="অর্ডার লোড হয়নি: "+e.message;
+ }
+}
+
+/* অর্ডারের অবস্থা পরিবর্তন */
+document.getElementById("orderList").addEventListener("change",async function(e){
+ if(!e.target.classList.contains("order-status"))return;
+
+ const orderId=e.target.getAttribute("data-order-id");
+ const newStatus=e.target.value;
+
+ if(!orderStatuses.includes(newStatus))return;
+
+ try{
+  await db.collection("orders").doc(orderId).update({
+   status:newStatus
+  });
+  alert("অর্ডারের অবস্থা পরিবর্তন হয়েছে!");
+ }catch(e){
+  alert("অবস্থা পরিবর্তন হয়নি: "+e.message);
+  await loadOrders();
+ }
+});
 
 async function editProduct(id){
  const doc=await db.collection("products").doc(String(id)).get();
