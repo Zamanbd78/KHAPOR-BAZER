@@ -10,5 +10,13 @@
   "orientation": "any",
   "dir": "ltr",
   "background_color": "#ffffff",
-  "theme_color": "#145c3c"
+  "theme_color": "#145c3c",
+  "icons": [
+    {
+      "src": "/KHAPOR-BAZER/khapor-bazer-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
