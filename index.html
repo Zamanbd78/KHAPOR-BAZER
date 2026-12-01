@@ -40,6 +40,7 @@ h2.section-title{text-align:center;color:#123d2b;margin-bottom:20px;font-size:28
 .summary-box{background:#fafafa;border:1px solid #e2e2e2;padding:10px 12px;border-radius:8px;margin:12px 0;font-size:15px}
 .modal-box input,.modal-box textarea,.modal-box select{width:100%;padding:11px;margin:6px 0 10px;border:1px solid #ccc;border-radius:6px;font-size:15px}
 .submit-order{background:#176b45;color:white;border:0;padding:13px 18px;border-radius:8px;width:100%;font-size:16px;font-weight:bold;cursor:pointer}
+.submit-order:disabled{opacity:.6;cursor:not-allowed}
 footer{background:#123d2b;color:white;text-align:center;padding:25px;margin-top:35px}
 </style>
 
@@ -249,7 +250,7 @@ document.getElementById("sumDelivery").innerText=delivery;
 document.getElementById("sumTotal").innerText=total;
 }
 
-function submitWhatsAppOrder(){
+async function submitWhatsAppOrder(){
 const name=document.getElementById("customerName").value.trim();
 const address=document.getElementById("customerAddress").value.trim();
 const phone=document.getElementById("customerPhone").value.trim();
@@ -257,13 +258,25 @@ const zone=document.getElementById("deliveryZone");
 const delivery=Number(zone.value);
 const area=zone.options[zone.selectedIndex].getAttribute("data-area");
 const whatsapp=document.getElementById("whatsappNum").value;
+const submitButton=document.querySelector(".submit-order");
+
+if(!currentOrder.name||!currentOrder.orderNo){
+alert("আগে একটি পণ্য নির্বাচন করুন।");
+return;
+}
 
 if(!name||!address||!phone){
 alert("নাম, ঠিকানা এবং মোবাইল নম্বর পূরণ করুন।");
 return;
 }
 
+if(!/^01[3-9]\d{8}$/.test(phone)){
+alert("সঠিক ১১ সংখ্যার বাংলাদেশি মোবাইল নম্বর লিখুন।");
+return;
+}
+
 const total=currentOrder.price+delivery;
+
 const message="কাপড়-বাজার নতুন অর্ডার\n"+
 "অর্ডার নম্বর: "+currentOrder.orderNo+"\n-------------------\n"+
 "পণ্য: "+currentOrder.name+"\nসাইজ: "+currentOrder.size+"\n"+
@@ -274,7 +287,49 @@ const message="কাপড়-বাজার নতুন অর্ডার\n
 "নাম: "+name+"\nঠিকানা: "+address+"\nমোবাইল: "+phone+
 "\nপেমেন্ট: ক্যাশ অন ডেলিভারি";
 
-window.open("https://wa.me/"+whatsapp+"?text="+encodeURIComponent(message),"_blank");
+const waWindow=window.open("about:blank","_blank");
+
+if(submitButton){
+submitButton.disabled=true;
+submitButton.textContent="অর্ডার সেভ হচ্ছে...";
+}
+
+try{
+await db.collection("orders").doc(currentOrder.orderNo).set({
+orderNo:currentOrder.orderNo,
+productName:currentOrder.name,
+productPrice:Number(currentOrder.price),
+size:currentOrder.size,
+customerName:name,
+customerAddress:address,
+customerPhone:phone,
+deliveryArea:area,
+deliveryCharge:delivery,
+totalAmount:total,
+paymentMethod:"ক্যাশ অন ডেলিভারি",
+whatsappNumber:whatsapp,
+status:"নতুন",
+createdAt:firebase.firestore.FieldValue.serverTimestamp()
+});
+
+if(waWindow){
+waWindow.location.href="https://wa.me/"+whatsapp+"?text="+encodeURIComponent(message);
+alert("আপনার অর্ডার Firebase-এ জমা হয়েছে। এখন WhatsApp-এ অর্ডার পাঠান।");
+}else{
+alert("অর্ডার Firebase-এ জমা হয়েছে। WhatsApp খুলতে ব্রাউজারে পপ-আপ অনুমতি দিন।");
+}
+
+}catch(error){
+if(waWindow)waWindow.close();
+console.error("Order save error:",error);
+alert("অর্ডার Firebase-এ জমা হয়নি। Firebase Rules পরীক্ষা করুন।\nসমস্যা: "+(error.message||error));
+
+}finally{
+if(submitButton){
+submitButton.disabled=false;
+submitButton.textContent="WhatsApp-এ অর্ডার পাঠান";
+}
+}
 }
 
 /* Firebase সংযোগ */
