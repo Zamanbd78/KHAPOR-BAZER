@@ -1,13 +1,14 @@
+
 {
-  "background_color": "#ffffff",
-  "dir": "ltr",
-  "display": "standalone",
+  "id": "/KHAPOR-BAZER/",
   "name": "কাপড়-বাজার",
-  "orientation": "any",
-  "scope": "/",
   "short_name": "কাপড়-বাজার",
-  "start_url": "/",
-  "theme_color": "#ffffff",
-  "id": "khapor-bazer",
-  "description": "কাপড়-বাজার একটি অনলাইন কাপড়ের দোকান। এখানে সহজেই পছন্দের কাপড় দেখে অর্ডার করা যায়।"
+  "description": "কাপড়-বাজার একটি অনলাইন কাপড়ের দোকান। এখানে সহজেই পছন্দের কাপড় দেখে অর্ডার করা যায়।",
+  "start_url": "/KHAPOR-BAZER/",
+  "scope": "/KHAPOR-BAZER/",
+  "display": "standalone",
+  "orientation": "any",
+  "dir": "ltr",
+  "background_color": "#ffffff",
+  "theme_color": "#145c3c"
 }
